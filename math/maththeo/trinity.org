@@ -7,138 +7,250 @@
 #+HTML_HEAD: <meta name="viewport" content="width=device-width, initial-scale=1.0">
 #+HTML_HEAD: <link rel="stylesheet" type="text/css" href="./style.css" />
 #+HTML_HEAD: <link rel="shortcut icon" href="/img/favicon.ico">
-#+OPTIONS: toc:t num:t ns:t
+#+OPTIONS: toc:t num:t ns:t date:nil
+#+BIND: org-latex-src-block-backend listings
+#+LATEX_HEADER: \input{lean-listings.tex}
+# The body follows math_theo.tex, the source for the published article.
+
 * Introduction
-This is my attempt to formulate the Catholic theology of the Trinity in mathematical language. If you find any errors in the math or the theology, please email me at mailto:mail@tobilehman.com, I care deeply about getting this right. To my mathematician's eyes, the Catechism of the Catholic Church ([[https://www.vatican.va/archive/ENG0015/_INDEX.HTM][CCC]]) has parts that remind me of a mathematical text. The axiomatic truths asserted early on, the precise and consistent use of language, the fidelity to reason. I don't know if the entire Catechism could be written to look like a math text, or if it even should, but I think the doctrine of trinity can. This is my best attempt to do so. God bless.
+:PROPERTIES:
+:CUSTOM_ID: sec:introduction
+:END:
+This is my attempt to formulate the Catholic theology of the Trinity in
+mathematical language. To my mathematician's eyes, parts of the
+Catechism of the Catholic Church (CCC) have the precision and care with
+language that I value in a mathematical text. Here I ask whether the
+conclusion of Anselm's ontological argument can hold in a model with one
+divine essence and three distinct persons. The model borrows its account
+of personal distinction from Thomas Aquinas. If you find errors in the
+math or theology, please email me at
+[[mailto:mail@tobilehman.com][mail@tobilehman.com]]. I care deeply about
+getting this right. God bless.
 
-For background on category theory or Catholic theology, see my [[* Sources][sources]] section.
+* One essence and three persons
+:PROPERTIES:
+:CUSTOM_ID: sec:trinity
+:END:
+The Catechism affirms one God, three truly distinct persons, and the
+whole, undivided divine essence in each person. It distinguishes the
+persons by their relations of origin. It also teaches that God's work in
+creation is common to all three. The language of the Father, Son, and
+Spirit in CCC 258 describes one divine work in which each person acts
+according to his personal property. The processions discussed below
+concern the eternal relations within God. See
+[[https://www.vatican.va/archive/ENG0015/__P16.HTM][CCC 200]] and
+[[https://www.vatican.va/archive/ENG0015/__P17.HTM][CCC 253--255 and 258]].
 
-* Definitions
-$$\begin{align}\mathcal{G} &= \text{God} \\ F &= \text{The Father}\\ S &= \text{The Son} \\ H &= \text{The Holy Spirit} \\ (X \stackrel{\dagger}{=} Y) &= (X \text{ is consubstantial with } Y) \end{align}$$
+Let \(P=\{F,S,H\}\) index the Father, the Son, and the Holy Spirit. Let
+\(D\) be the domain in which we count divine essences, with exactly one
+member \(g\). A map \(e\colon P\to D\) assigns that one and the same
+\(g\) to each person. In the model, the sentence “the Father is God” is
+expressed by \(e(F)=g\). The equation for the Son is \(e(S)=g\).
+Ordinary equality gives \(e(F)=e(S)\), which expresses
+consubstantiality. Recovering personal equality from equality of
+essences would require an additional premise, such as injectivity of
+\(e\). The distinctness of the persons is a statement about \(P\), and
+the unity of essence is a statement about \(D\).
 
-** The category $\mathcal{G}$
+Aquinas calls God wholly simple and identifies God's essence with God's
+existence. He also holds that a divine person signifies a relation as
+subsisting. In his account, the relations are really identical with the
+divine essence and really distinct from one another by opposition. He
+considers the apparent transitivity problem directly. Paternity and
+filiation are each the same as the divine essence in reality, while the
+concepts of paternity and filiation refer in opposite directions. The
+two domains in the model represent two ways of speaking about the same
+divine reality. They express the difference between counting by essence
+and distinguishing by relation. Aquinas's fuller account of subsistence,
+simplicity, and sameness in reality remains a metaphysical claim beyond
+what a constant map proves. See
+[[https://www.newadvent.org/summa/1003.htm][/Summa Theologiae/ I, q. 3, aa. 4 and 7]],
+[[https://www.newadvent.org/summa/1011.htm#article3][q. 11, a. 3]],
+[[https://www.newadvent.org/summa/1028.htm#article3][q. 28, aa. 2--3, especially a. 3, ad 1]],
+[[https://www.newadvent.org/summa/1029.htm#article4][q. 29, a. 4]], and
+[[https://www.newadvent.org/summa/1039.htm#article1][q. 39, a. 1]].
 
-We will represent the triune God $\mathcal{G}$ as a category where the set of objects is:
+* The groupoid of consubstantiality
+:PROPERTIES:
+:CUSTOM_ID: sec:category-g
+:END:
+Let \(\mathcal{G}\) have objects \(P\) and one arrow
+\(u_{XY}\colon X\to Y\) exactly when \(e(X)=e(Y)\). In this model every
+ordered pair admits an arrow. Define identities and composition by
+\[\mathrm{id}_X=u_{XX},\qquad u_{YZ}\circ u_{XY}=u_{XZ}.\] The identity
+and associativity laws follow because each side of each law is the
+unique arrow with the indicated source and target. The inverse of
+\(u_{XY}\) is \(u_{YX}\), since their two composites are the unique
+endomorphisms \(\mathrm{id}_X\) and \(\mathrm{id}_Y\). Thus
+\(\mathcal{G}\) is a groupoid. Consubstantiality is an equivalence
+relation. There are three objects and one isomorphism class.
 
-$$\text{ob}(\mathcal{G}) = \{F,S,H\}$$
+For each \(X\in P\), the slice category \(\mathcal{G}\downarrow X\) has
+objects \(f\colon Y\to X\). An arrow from \(f\colon Y\to X\) to
+\(k\colon Z\to X\) is an arrow \(h\colon Y\to Z\) satisfying
+\(k\circ h=f\). The domain functor sends \(f\) to \(Y\) and sends \(h\)
+to itself. Its inverse sends \(Y\) to \(u_{YX}\) and sends \(h\) to the
+corresponding commuting triangle. Every triangle of this shape commutes
+by uniqueness, and the two functors preserve identities and composition.
+So this particular slice is isomorphic to \(\mathcal{G}\). Both are
+equivalent to the terminal category with one object and one arrow. These
+categorical facts describe the same pattern at each choice of \(X\). The
+equation \(e(X)=g\) supplies the interpretation of “\(X\) is God.”
 
-file:./trinity.png
+The bare groupoid allows every permutation of its objects.
+Consubstantiality alone leaves the specific relations of origin open.
+The model adds those relations explicitly.
 
-And all the sets of morphisms are isomorphisms, they are the $\stackrel{\dagger}{=}$ relation, which is read "is consubstantial with".
+* Processions and the Filioque
+:PROPERTIES:
+:CUSTOM_ID: sec:filioque
+:END:
+Aquinas distinguishes two eternal processions. The Son is begotten of
+the Father, and the Spirit proceeds from the Father and the Son as one
+principle. Opposite ends of these processions give paternity and
+filiation, and active and passive spiration. Active spiration is common
+to the Father and the Son, so four relations distinguish three persons.
+See
+[[https://www.newadvent.org/summa/1027.htm][/Summa Theologiae/ I, q. 27, aa. 1--5]],
+[[https://www.newadvent.org/summa/1028.htm#article4][q. 28, a. 4]],
+[[https://www.newadvent.org/summa/1030.htm#article2][q. 30, a. 2]], and
+[[https://www.newadvent.org/summa/1036.htm#article4][q. 36, a. 4]].
 
-$$\text{Hom}(F,S) = \{ \stackrel{\dagger}{=}_{FS} : F \to S \} $$
-$$\text{Hom}(S,H) = \{ \stackrel{\dagger}{=}_{SH} : S \to H \} $$
-$$\text{Hom}(H,F) = \{ \stackrel{\dagger}{=}_{HF} : H \to F \} $$
-$$\text{Hom}(S,F) = \{ \stackrel{\dagger}{=}_{SF} : S \to F \} $$
-$$\text{Hom}(F,H) = \{ \stackrel{\dagger}{=}_{FH} : F \to H \} $$
-$$\text{Hom}(H,S) = \{ \stackrel{\dagger}{=}_{HS} : H \to S \} $$
+In the model, generation has the Father alone at its source and the Son
+as its term. One spiration has the Father and the Son in its source and
+the Spirit as its term. Source participation marks a role in that single
+procession. It gives the Father and the Son a shared relation of active
+spiration. Paternity picks out \(F\), filiation picks out \(S\), and
+passive spiration picks out \(H\). Any permutation preserving all the
+roles fixes each person. \[F \xrightarrow{\;\mathrm{generation}\;} S
+  \qquad
+  (F,S) \xrightarrow{\;\mathrm{spiration}\;} H\] Here the pair records
+joint participation in one source. The displayed arrows denote
+processions.
 
-** Interpreting "God is the Father"
-Bill Clinton once reminded us that it depends on what your definition of "is" is. We have formalized the sentences like "The Father is consubstantial with the Son", but then defined God as the category that contains the Father, Son and Holy Spirit. What does it mean to say that "God is the Father" (In our notation: $\mathcal{G}$ "is" $F$)?
+The Latin /Filioque/ means “and the Son.” The Latin tradition confesses
+the Spirit's procession from the Father and the Son as a single
+principle, with the Father as principle without principle. The Greek
+Creed confesses procession from the Father, and the Eastern Orthodox
+tradition stresses the Father as the sole originating cause. The
+expression “through the Son” appears in both traditions, with different
+accounts of what it implies. This model uses the Latin formulation. See
+[[https://www.vatican.va/archive/ENG0015/__P17.HTM][CCC 246--248]] and
+the
+[[https://www.assemblyofbishops.org/ministries/ecumenical-and-interfaith-dialogues/orthodox-catholic/filioque-a-church-dividing-issue][2003 Orthodox--Catholic agreed statement on the Filioque]].
 
-*** The $\text{Is}$ Functors
+The Filioque dispute was one factor in the long estrangement between
+East and West. In 1054, Roman legates pronounced a sentence against
+Patriarch Michael Cerularius and two others, and the patriarch and synod
+pronounced a sentence against the legates. The Catholic--Orthodox joint
+declaration of 1965 describes those censures as directed at persons and
+treats the subsequent rupture as having several causes. See the
+[[https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651207_common-declaration.html][joint declaration]],
+sections 3--4.
 
-We interpret the sentence "God is the Father" using the
-# 
-$\text{Is}_F : \mathcal{G} \to \mathcal{G}\downarrow F$ [[* Functors][Functor]].
+* Anselm's ontological argument
+:PROPERTIES:
+:CUSTOM_ID: sec:anselm
+:END:
+In
+[[https://sourcebooks.fordham.edu/basis/anselm-proslogium.asp][/Proslogion/ II]],
+Anselm starts from the idea of something than which nothing greater can
+be conceived. He argues that if it existed only in the understanding,
+something greater could be conceived by thinking of it as existing in
+reality. This would contradict the description he started with. Chapter
+III makes the further claim that God cannot be conceived to fail to
+exist. The formalization here reconstructs the chapter II reductio about
+actuality.
 
+Let \(C\) range over conceivable candidates. Write \(A(c)\) for
+actuality and \(d\succ c\) for “\(d\) is greater than \(c\).”
+Quantification over \(C\) makes a claim about candidates. The predicate
+\(A\) expresses the additional claim that a candidate is realized. The
+reconstruction uses two premises.
 
-$\mathcal{G}\downarrow F$ is the [[* Slice Category][slice category]] construction,
-which makes a category out of an object that isomorphic to $\mathbb{1}$.
+1. An unsurpassable candidate \(g\) can be conceived, so \(g\in C\) and
+   \(\forall d\in C,\ \neg(d\succ g)\).
 
-**** Functors
-Given a category $\mathcal{C}$ and a category $\mathcal{D}$, a **functor** is a mapping from the objects of $\mathcal{C}$ to the objects of $\mathcal{D}$, such that morphism composition is preserved. So if $f : A \to B$ is a morphism in $\mathcal{C}$, then $F(f) : F(A) \to F(B)$ is a morphism in $\mathcal{D}$.
+2. If a candidate is unrealized, a greater candidate can be conceived.
+   In symbols,
+   \(\forall c\in C,\ \neg A(c)\Rightarrow\exists d\in C,\ d\succ c\).
 
-**** Slice Category
-Given a category $\mathcal{C}$ and an object $c \in \text{ob}(\mathcal{C})$, the **slice category** $\mathcal{C}\downarrow c$ is a category where:
-- Objects are morphisms $f : x \to c$ in $\mathcal{C}$
-- Morphisms from $f : x \to c$ to $g : y \to c$ are morphisms $h : x \to y$ in $\mathcal{C}$ such that $g \circ h = f$ 
+If \(\neg A(g)\), the second premise gives \(d\succ g\), contrary to the
+first. Classical reductio gives \(A(g)\). The Lean theorem =anselm=
+checks this inference. It uses the second premise only at \(g\).
+Quantifying over all candidates gives a convenient sufficient premise
+for the finite model. The substantive step is the connection between
+actuality and greatness. In the formalization this is an assumption
+called =Bridge=. Lean also checks that the general bridge is classically
+equivalent to saying that every unsurpassable candidate is actual. This
+makes explicit how much work the premise is doing.
 
-** Lemma 1.1: $\mathcal{G}$ is a groupoid
+Aquinas addresses an argument with this description of God in
+[[https://www.newadvent.org/summa/1002.htm#article1][/Summa Theologiae/ I, q. 2, a. 1, ad 2]].
+Even granting that a hearer understands the description, he denies that
+this alone establishes anything outside the mind. He instead defends
+demonstration from effects in
+[[https://www.newadvent.org/summa/1002.htm#article2][q. 2, a. 2]] and
+gives the Five Ways in
+[[https://www.newadvent.org/summa/1002.htm#article3][a. 3]]. The Lean
+countermodel =maximalWithoutActuality= illustrates the logical gap. It
+keeps the candidates and their greatness relation fixed and lets only
+the ordinary candidate be actual. The unsurpassable candidate remains
+conceivable, and there is no actual unsurpassable candidate. The bridge
+fails there.
 
-A [[https://math.jhu.edu/~eriehl/context.pdf#page=25][groupoid]] is a category in which every morphism is an isomorphism. That's another way of saying every morphism has an inverse.
+* A model of the argument and the Trinity
+:PROPERTIES:
+:CUSTOM_ID: sec:joint-model
+:END:
+Take three conceivable candidates of ranks \(0,1,2\). A higher rank is
+greater. The candidates of ranks \(1\) and \(2\) are actual. The
+candidate of rank \(2\) is unsurpassable, and rank \(2\) supplies a
+greater candidate for the unrealized rank \(0\) candidate. Thus both
+premises hold. The argument establishes that \(g\), the rank \(2\)
+candidate, is actual. In this model it is also the unique actual
+unsurpassable candidate. Uniqueness is specific to the chosen order.
+Lean also checks that the same premises allow two distinct incomparable,
+actual unsurpassable candidates under a different greatness relation.
 
-*** Proof:
-If you look at the hom-sets above, you will see that for every $\text{Hom}(X,Y)$ there's a $\text{Hom}(Y,X)$.
-Without loss of generality, consider $\text{Hom}(F,S)$, which asserts that "The Father is consubstantial with The Son". 
+Let \(D=\{c\in C\mid A(c)\text{ and }c\text{ is unsurpassable}\}\). In
+the finite model \(D=\{g\}\). Give all three persons this same \(g\) as
+their essence and equip them with the relations of origin described
+above. Lean constructs \(g\) using the conclusion of =anselm=, checks
+uniqueness in \(D\), and verifies the three distinct persons and their
+common essence. It also checks the groupoid laws and verifies that the
+Father and the Son participate in the source of the same spiration. The
+finite construction witnesses the joint satisfiability of the encoded
+claims.
 
-* Axioms
-1. There is one God ([[https://www.vatican.va/archive/ENG0015/__P16.HTM][CCC:200]])
-2. There are three Divine Persons, The Father, The Son and The Holy Spirit. All are fully God. ([[https://www.vatican.va/archive/ENG0015/__P17.HTM][CCC:253]]).
-4. The Father is consubstantial with The Son, who is consubstantial with the Holy Spirit. ([[https://www.vatican.va/archive/ENG0015/__P20.HTM][CCC:689]])
-   $$F \stackrel{\dagger}{=} S \stackrel{\dagger}{=} H$$   
-5. All things come from The Father ([[https://www.vatican.va/archive/ENG0015/__P17.HTM][CCC:258]])
-   $$\forall x : \text{from}_F(x)$$
+The same candidates, greatness relation, actuality predicate, and unique
+\(g\) also admit a one-person interpretation in Lean. The ontological
+argument therefore leaves the number of persons undetermined. Aquinas
+makes the corresponding distinction in theology. In
+[[https://www.newadvent.org/summa/1032.htm#article1][/Summa Theologiae/ I, q. 32, a. 1]],
+he treats the Trinity as known by revelation and allows reason to
+clarify what faith confesses. Here Anselm's reconstructed argument
+supplies an actuality result under its premises, and the relations of
+origin come from the Trinitarian account. Their compatibility is a
+result about this formal model.
 
-6. All things are through The Son ([[https://www.vatican.va/archive/ENG0015/__P17.HTM][CCC:258]])
-   $$\forall x : \text{through}_S(x)$$
-   
-7. All things are in The Holy Spirit ([[https://www.vatican.va/archive/ENG0015/__P17.HTM][CCC:258]])
-   $$\forall x : \text{in}_H(x)$$
+* Lean and further reading
+:PROPERTIES:
+:CUSTOM_ID: sec:sources
+:END:
+The [[file:MathematicalTheology.lean][Lean 4 source]] uses only Lean's
+core library and is reproduced in the [[#app:lean][appendix]]. Run
+=make check= in this directory. The main results are =anselm=,
+=jointModel=, =oneSpiration=, and =sameOntologyWithoutTrinity=. The
+slice calculation is given in the article. For categorical background,
+see Tom Leinster's
+[[https://arxiv.org/abs/1612.09375][/Basic Category Theory/]] and Emily
+Riehl's
+[[https://emilyriehl.github.io/files/context.pdf][/Category Theory in Context/]].
 
-   
-* The Most Holy Trinity
-God is the Father, the Son, and the Holy Spirit. The use of the word "is" doesn't follow the same transitive rules as $=$ in mathematics. There's another branch of math that deals with this, category theory. Category theory goes beyond the idea of "strict equality" and focuses on relationships and mappings between objects. This distinction will be useful in trying to understand the Trinity.
-
-Let $G = \text{God}$, $F = \text{The Father}$, $S = \text{The Son}$ and $H = \text{The Holy Spirit}$.
-
-If "is" was the normal $=$ sign, then we could prove something false.
-
-#+BEGIN_EXPORT html
-<div style="background-color: rgba(128, 128, 128, 0.5); border: 1px solid #ccc; padding: 15px; margin: 20px 0;">
-<h4 style="margin-top: 0; color: #333;">False reasoning we will avoid when we make the definition of "is" precise:</h4>
-
-If Father = God and Son = God, then Father = Son.
-
-(We will call this the transitivity error).
-
-</div>
-#+END_EXPORT
-
-To avoid false arguments like the above, we have to define "Is" in a precise way.
-
-** Definitions of "Is":
-
-*** Definition of "$\text{Divine Person}$ is God"
-
-We define the following functors:
-
-- $\text{Is}_F : \mathcal{G}\downarrow F \to \mathcal{G}$
-- $\text{Is}_S : \mathcal{G}\downarrow S \to \mathcal{G}$
-- $\text{Is}_H : \mathcal{G}\downarrow H \to \mathcal{G}$
-
-The way we defined $\mathcal{G}$ means that *the whole category* is God. The objects, like $F$ are not
-equal to the whole, but they are equivalent the above precise sense.
-
-*** Proof that $\text{Is}_x$ avoids the transitivity error
-
-The $\text{Is}_F$ functor asserts that the Father is equivalent to God.
-
-The $\text{Is}_S$ functor asserts that the Son is equivalent to God.
-
-[[file:./no-transitive.png]]
-
-The diagram above says that "The Father is God" and that "The Son is God", but it does not say that
-"The Father is the Son".
-
-The Father $F$ is /consubstantial with/ ($\stackrel{\dagger}{=}$) The Son $S$:
-
-$$\stackrel{\dagger}{=}_{FS} : F \to S$$
-
-But the $\stackrel{\dagger}{=}_{FS} : F \to S$ and $\text{Is}_S : \mathcal{G}\downarrow S \to \mathcal{G}$ arrows
-don't compose. Graphically:
-
-file:./f-is-not-s.png
-
-From the above diagram, you can see that you cannot find a path from $F$ to $S$ that goes through $\mathcal{G}$,
-this is how the above definition avoids the transitivity error.
-
-
-* Sources
-** BCT
-[[https://arxiv.org/pdf/1612.09375#page=18][/Basic Category Theory/ by Tom Leinster]]
-
-** CTIC
-[[https://emilyriehl.github.io/files/context.pdf][/Category Theory in Context/ by Emily Riehl]]
-** CCC
-[[https://www.vatican.va/archive/ENG0015/_INDEX.HTM][/Catechism of the Catholic Church/]]
+#+LATEX: \appendix
+* Lean formalization
+:PROPERTIES:
+:CUSTOM_ID: app:lean
+:END:
+#+INCLUDE: "MathematicalTheology.lean" src lean

@@ -1,4 +1,4 @@
-% Created 2025-07-05 Sat 18:02
+% Created 2026-11-28 Sat 14:59
 % Intended LaTeX compiler: pdflatex
 \documentclass[11pt]{article}
 \usepackage[utf8]{inputenc}
@@ -12,8 +12,9 @@
 \usepackage{amssymb}
 \usepackage{capt-of}
 \usepackage{hyperref}
+\input{lean-listings.tex}
 \author{Tobi Lehman}
-\date{\today}
+\date{}
 \title{The God Groupoid}
 \hypersetup{
  pdfauthor={Tobi Lehman},
@@ -28,142 +29,445 @@
 \tableofcontents
 
 \section{Introduction}
-\label{sec:orgdf5438b}
-This is my attempt to formulate the Catholic theology of the Trinity in mathematical language. If you find any errors in the math or the theology, please email me at \url{mailto:mail@tobilehman.com}, I care deeply about getting this right. To my mathematician's eyes, the Catechism of the Catholic Church (\href{https://www.vatican.va/archive/ENG0015/\_INDEX.HTM}{CCC}) has parts that remind me of a mathematical text. The axiomatic truths asserted early on, the precise and consistent use of language, the fidelity to reason. I don't know if the entire Catechism could be written to look like a math text, or if it even should, but I think the doctrine of trinity can. This is my best attempt to do so. God bless.
+\label{sec:org9ee8538}
+This is my attempt to formulate the Catholic theology of the Trinity in
+mathematical language. To my mathematician's eyes, parts of the
+Catechism of the Catholic Church (CCC) have the precision and care with
+language that I value in a mathematical text. Here I ask whether the
+conclusion of Anselm's ontological argument can hold in a model with one
+divine essence and three distinct persons. The model borrows its account
+of personal distinction from Thomas Aquinas. If you find errors in the
+math or theology, please email me at
+\href{mailto:mail@tobilehman.com}{mail@tobilehman.com}. I care deeply about
+getting this right. God bless.
+\section{One essence and three persons}
+\label{sec:orgfe74df2}
+The Catechism affirms one God, three truly distinct persons, and the
+whole, undivided divine essence in each person. It distinguishes the
+persons by their relations of origin. It also teaches that God's work in
+creation is common to all three. The language of the Father, Son, and
+Spirit in CCC 258 describes one divine work in which each person acts
+according to his personal property. The processions discussed below
+concern the eternal relations within God. See
+\href{https://www.vatican.va/archive/ENG0015/\_\_P16.HTM}{CCC 200} and
+\href{https://www.vatican.va/archive/ENG0015/\_\_P17.HTM}{CCC 253--255 and 258}.
 
-For background on category theory or Catholic theology, see my \hyperref[sec:org717892e]{sources} section.
-\section{Definitions}
-\label{sec:orgdb00d48}
-$$\begin{align}\mathcal{G} &= \text{God} \\ F &= \text{The Father}\\ S &= \text{The Son} \\ H &= \text{The Holy Spirit} \\ (X \stackrel{\dagger}{=} Y) &= (X \text{ is consubstantial with } Y) \end{align}$$
-\subsection{The category \(\mathcal{G}\)}
-\label{sec:orge39f9f8}
+Let \(P=\{F,S,H\}\) index the Father, the Son, and the Holy Spirit. Let
+\(D\) be the domain in which we count divine essences, with exactly one
+member \(g\). A map \(e\colon P\to D\) assigns that one and the same
+\(g\) to each person. In the model, the sentence “the Father is God” is
+expressed by \(e(F)=g\). The equation for the Son is \(e(S)=g\).
+Ordinary equality gives \(e(F)=e(S)\), which expresses
+consubstantiality. Recovering personal equality from equality of
+essences would require an additional premise, such as injectivity of
+\(e\). The distinctness of the persons is a statement about \(P\), and
+the unity of essence is a statement about \(D\).
 
-We will represent the triune God \(\mathcal{G}\) as a category where the set of objects is:
+Aquinas calls God wholly simple and identifies God's essence with God's
+existence. He also holds that a divine person signifies a relation as
+subsisting. In his account, the relations are really identical with the
+divine essence and really distinct from one another by opposition. He
+considers the apparent transitivity problem directly. Paternity and
+filiation are each the same as the divine essence in reality, while the
+concepts of paternity and filiation refer in opposite directions. The
+two domains in the model represent two ways of speaking about the same
+divine reality. They express the difference between counting by essence
+and distinguishing by relation. Aquinas's fuller account of subsistence,
+simplicity, and sameness in reality remains a metaphysical claim beyond
+what a constant map proves. See
+\href{https://www.newadvent.org/summa/1003.htm}{\emph{Summa Theologiae} I, q. 3, aa. 4 and 7},
+\href{https://www.newadvent.org/summa/1011.htm\#article3}{q. 11, a. 3},
+\href{https://www.newadvent.org/summa/1028.htm\#article3}{q. 28, aa. 2--3, especially a. 3, ad 1},
+\href{https://www.newadvent.org/summa/1029.htm\#article4}{q. 29, a. 4}, and
+\href{https://www.newadvent.org/summa/1039.htm\#article1}{q. 39, a. 1}.
+\section{The groupoid of consubstantiality}
+\label{sec:org7695873}
+Let \(\mathcal{G}\) have objects \(P\) and one arrow
+\(u_{XY}\colon X\to Y\) exactly when \(e(X)=e(Y)\). In this model every
+ordered pair admits an arrow. Define identities and composition by
+\[\mathrm{id}_X=u_{XX},\qquad u_{YZ}\circ u_{XY}=u_{XZ}.\] The identity
+and associativity laws follow because each side of each law is the
+unique arrow with the indicated source and target. The inverse of
+\(u_{XY}\) is \(u_{YX}\), since their two composites are the unique
+endomorphisms \(\mathrm{id}_X\) and \(\mathrm{id}_Y\). Thus
+\(\mathcal{G}\) is a groupoid. Consubstantiality is an equivalence
+relation. There are three objects and one isomorphism class.
 
-$$\text{ob}(\mathcal{G}) = \{F,S,H\}$$
+For each \(X\in P\), the slice category \(\mathcal{G}\downarrow X\) has
+objects \(f\colon Y\to X\). An arrow from \(f\colon Y\to X\) to
+\(k\colon Z\to X\) is an arrow \(h\colon Y\to Z\) satisfying
+\(k\circ h=f\). The domain functor sends \(f\) to \(Y\) and sends \(h\)
+to itself. Its inverse sends \(Y\) to \(u_{YX}\) and sends \(h\) to the
+corresponding commuting triangle. Every triangle of this shape commutes
+by uniqueness, and the two functors preserve identities and composition.
+So this particular slice is isomorphic to \(\mathcal{G}\). Both are
+equivalent to the terminal category with one object and one arrow. These
+categorical facts describe the same pattern at each choice of \(X\). The
+equation \(e(X)=g\) supplies the interpretation of “\(X\) is God.”
 
-\begin{center}
-\includegraphics[width=.9\linewidth]{./trinity.png}
-\end{center}
+The bare groupoid allows every permutation of its objects.
+Consubstantiality alone leaves the specific relations of origin open.
+The model adds those relations explicitly.
+\section{Processions and the Filioque}
+\label{sec:orga5bacb2}
+Aquinas distinguishes two eternal processions. The Son is begotten of
+the Father, and the Spirit proceeds from the Father and the Son as one
+principle. Opposite ends of these processions give paternity and
+filiation, and active and passive spiration. Active spiration is common
+to the Father and the Son, so four relations distinguish three persons.
+See
+\href{https://www.newadvent.org/summa/1027.htm}{\emph{Summa Theologiae} I, q. 27, aa. 1--5},
+\href{https://www.newadvent.org/summa/1028.htm\#article4}{q. 28, a. 4},
+\href{https://www.newadvent.org/summa/1030.htm\#article2}{q. 30, a. 2}, and
+\href{https://www.newadvent.org/summa/1036.htm\#article4}{q. 36, a. 4}.
 
-And all the sets of morphisms are isomorphisms, they are the \(\stackrel{\dagger}{=}\) relation, which is read "is consubstantial with".
+In the model, generation has the Father alone at its source and the Son
+as its term. One spiration has the Father and the Son in its source and
+the Spirit as its term. Source participation marks a role in that single
+procession. It gives the Father and the Son a shared relation of active
+spiration. Paternity picks out \(F\), filiation picks out \(S\), and
+passive spiration picks out \(H\). Any permutation preserving all the
+roles fixes each person. \[F \xrightarrow{\;\mathrm{generation}\;} S
+  \qquad
+  (F,S) \xrightarrow{\;\mathrm{spiration}\;} H\] Here the pair records
+joint participation in one source. The displayed arrows denote
+processions.
 
-$$\text{Hom}(F,S) = \{ \stackrel{\dagger}{=}_{FS} : F \to S \} $$
-$$\text{Hom}(S,H) = \{ \stackrel{\dagger}{=}_{SH} : S \to H \} $$
-$$\text{Hom}(H,F) = \{ \stackrel{\dagger}{=}_{HF} : H \to F \} $$
-$$\text{Hom}(S,F) = \{ \stackrel{\dagger}{=}_{SF} : S \to F \} $$
-$$\text{Hom}(F,H) = \{ \stackrel{\dagger}{=}_{FH} : F \to H \} $$
-$$\text{Hom}(H,S) = \{ \stackrel{\dagger}{=}_{HS} : H \to S \} $$
-\subsection{Interpreting "God is the Father"}
-\label{sec:orgfa8d053}
-Bill Clinton once reminded us that it depends on what your definition of "is" is. We have formalized the sentences like "The Father is consubstantial with the Son", but then defined God as the category that contains the Father, Son and Holy Spirit. What does it mean to say that "God is the Father" (In our notation: \(\mathcal{G}\) "is" \(F\))?
-\subsubsection{The \(\text{Is}\) Functors}
-\label{sec:org4c89dc1}
+The Latin \emph{Filioque} means “and the Son.” The Latin tradition confesses
+the Spirit's procession from the Father and the Son as a single
+principle, with the Father as principle without principle. The Greek
+Creed confesses procession from the Father, and the Eastern Orthodox
+tradition stresses the Father as the sole originating cause. The
+expression “through the Son” appears in both traditions, with different
+accounts of what it implies. This model uses the Latin formulation. See
+\href{https://www.vatican.va/archive/ENG0015/\_\_P17.HTM}{CCC 246--248} and
+the
+\href{https://www.assemblyofbishops.org/ministries/ecumenical-and-interfaith-dialogues/orthodox-catholic/filioque-a-church-dividing-issue}{2003 Orthodox--Catholic agreed statement on the Filioque}.
 
-We interpret the sentence "God is the Father" using the
+The Filioque dispute was one factor in the long estrangement between
+East and West. In 1054, Roman legates pronounced a sentence against
+Patriarch Michael Cerularius and two others, and the patriarch and synod
+pronounced a sentence against the legates. The Catholic--Orthodox joint
+declaration of 1965 describes those censures as directed at persons and
+treats the subsequent rupture as having several causes. See the
+\href{https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf\_p-vi\_spe\_19651207\_common-declaration.html}{joint declaration},
+sections 3--4.
+\section{Anselm's ontological argument}
+\label{sec:org1b855c5}
+In
+\href{https://sourcebooks.fordham.edu/basis/anselm-proslogium.asp}{\emph{Proslogion} II},
+Anselm starts from the idea of something than which nothing greater can
+be conceived. He argues that if it existed only in the understanding,
+something greater could be conceived by thinking of it as existing in
+reality. This would contradict the description he started with. Chapter
+III makes the further claim that God cannot be conceived to fail to
+exist. The formalization here reconstructs the chapter II reductio about
+actuality.
 
-\(\text{Is}_F : \mathcal{G} \to \mathcal{G}\downarrow F\) \hyperref[sec:org5f61f9d]{Functor}.
+Let \(C\) range over conceivable candidates. Write \(A(c)\) for
+actuality and \(d\succ c\) for “\(d\) is greater than \(c\).”
+Quantification over \(C\) makes a claim about candidates. The predicate
+\(A\) expresses the additional claim that a candidate is realized. The
+reconstruction uses two premises.
 
-
-\(\mathcal{G}\downarrow F\) is the \hyperref[sec:org31eacc6]{slice category} construction,
-which makes a category out of an object that isomorphic to \(\mathbb{1}\).
 \begin{enumerate}
-\item Functors
-\label{sec:org5f61f9d}
-Given a category \(\mathcal{C}\) and a category \(\mathcal{D}\), a \textbf{\textbf{functor}} is a mapping from the objects of \(\mathcal{C}\) to the objects of \(\mathcal{D}\), such that morphism composition is preserved. So if \(f : A \to B\) is a morphism in \(\mathcal{C}\), then \(F(f) : F(A) \to F(B)\) is a morphism in \(\mathcal{D}\).
-\item Slice Category
-\label{sec:org31eacc6}
-Given a category \(\mathcal{C}\) and an object \(c \in \text{ob}(\mathcal{C})\), the \textbf{\textbf{slice category}} \(\mathcal{C}\downarrow c\) is a category where:
-\begin{itemize}
-\item Objects are morphisms \(f : x \to c\) in \(\mathcal{C}\)
-\item Morphisms from \(f : x \to c\) to \(g : y \to c\) are morphisms \(h : x \to y\) in \(\mathcal{C}\) such that \(g \circ h = f\)
-\end{itemize}
+\item An unsurpassable candidate \(g\) can be conceived, so \(g\in C\) and
+\(\forall d\in C,\ \neg(d\succ g)\).
+
+\item If a candidate is unrealized, a greater candidate can be conceived.
+In symbols,
+\(\forall c\in C,\ \neg A(c)\Rightarrow\exists d\in C,\ d\succ c\).
 \end{enumerate}
-\subsection{Lemma 1.1: \(\mathcal{G}\) is a groupoid}
-\label{sec:org2f57b60}
 
-A \href{https://math.jhu.edu/\~eriehl/context.pdf\#page=25}{groupoid} is a category in which every morphism is an isomorphism. That's another way of saying every morphism has an inverse.
-\subsubsection{Proof:}
-\label{sec:org9072856}
-If you look at the hom-sets above, you will see that for every \(\text{Hom}(X,Y)\) there's a \(\text{Hom}(Y,X)\).
-Without loss of generality, consider \(\text{Hom}(F,S)\), which asserts that "The Father is consubstantial with The Son". 
-\section{Axioms}
-\label{sec:org3a83f4b}
-\begin{enumerate}
-\item There is one God (\href{https://www.vatican.va/archive/ENG0015/\_\_P16.HTM}{CCC:200})
-\item There are three Divine Persons, The Father, The Son and The Holy Spirit. All are fully God. (\href{https://www.vatican.va/archive/ENG0015/\_\_P17.HTM}{CCC:253}).
-\item The Father is consubstantial with The Son, who is consubstantial with the Holy Spirit. (\href{https://www.vatican.va/archive/ENG0015/\_\_P20.HTM}{CCC:689})
-$$F \stackrel{\dagger}{=} S \stackrel{\dagger}{=} H$$
-\item All things come from The Father (\href{https://www.vatican.va/archive/ENG0015/\_\_P17.HTM}{CCC:258})
-$$\forall x : \text{from}_F(x)$$
+If \(\neg A(g)\), the second premise gives \(d\succ g\), contrary to the
+first. Classical reductio gives \(A(g)\). The Lean theorem \texttt{anselm}
+checks this inference. It uses the second premise only at \(g\).
+Quantifying over all candidates gives a convenient sufficient premise
+for the finite model. The substantive step is the connection between
+actuality and greatness. In the formalization this is an assumption
+called \texttt{Bridge}. Lean also checks that the general bridge is classically
+equivalent to saying that every unsurpassable candidate is actual. This
+makes explicit how much work the premise is doing.
 
-\item All things are through The Son (\href{https://www.vatican.va/archive/ENG0015/\_\_P17.HTM}{CCC:258})
-$$\forall x : \text{through}_S(x)$$
+Aquinas addresses an argument with this description of God in
+\href{https://www.newadvent.org/summa/1002.htm\#article1}{\emph{Summa Theologiae} I, q. 2, a. 1, ad 2}.
+Even granting that a hearer understands the description, he denies that
+this alone establishes anything outside the mind. He instead defends
+demonstration from effects in
+\href{https://www.newadvent.org/summa/1002.htm\#article2}{q. 2, a. 2} and
+gives the Five Ways in
+\href{https://www.newadvent.org/summa/1002.htm\#article3}{a. 3}. The Lean
+countermodel \texttt{maximalWithoutActuality} illustrates the logical gap. It
+keeps the candidates and their greatness relation fixed and lets only
+the ordinary candidate be actual. The unsurpassable candidate remains
+conceivable, and there is no actual unsurpassable candidate. The bridge
+fails there.
+\section{A model of the argument and the Trinity}
+\label{sec:orgde04c18}
+Take three conceivable candidates of ranks \(0,1,2\). A higher rank is
+greater. The candidates of ranks \(1\) and \(2\) are actual. The
+candidate of rank \(2\) is unsurpassable, and rank \(2\) supplies a
+greater candidate for the unrealized rank \(0\) candidate. Thus both
+premises hold. The argument establishes that \(g\), the rank \(2\)
+candidate, is actual. In this model it is also the unique actual
+unsurpassable candidate. Uniqueness is specific to the chosen order.
+Lean also checks that the same premises allow two distinct incomparable,
+actual unsurpassable candidates under a different greatness relation.
 
-\item All things are in The Holy Spirit (\href{https://www.vatican.va/archive/ENG0015/\_\_P17.HTM}{CCC:258})
-$$\forall x : \text{in}_H(x)$$
-\end{enumerate}
-\section{The Most Holy Trinity}
-\label{sec:org0b54c16}
-God is the Father, the Son, and the Holy Spirit. The use of the word "is" doesn't follow the same transitive rules as \(=\) in mathematics. There's another branch of math that deals with this, category theory. Category theory goes beyond the idea of "strict equality" and focuses on relationships and mappings between objects. This distinction will be useful in trying to understand the Trinity.
+Let \(D=\{c\in C\mid A(c)\text{ and }c\text{ is unsurpassable}\}\). In
+the finite model \(D=\{g\}\). Give all three persons this same \(g\) as
+their essence and equip them with the relations of origin described
+above. Lean constructs \(g\) using the conclusion of \texttt{anselm}, checks
+uniqueness in \(D\), and verifies the three distinct persons and their
+common essence. It also checks the groupoid laws and verifies that the
+Father and the Son participate in the source of the same spiration. The
+finite construction witnesses the joint satisfiability of the encoded
+claims.
 
-Let \(G = \text{God}\), \(F = \text{The Father}\), \(S = \text{The Son}\) and \(H = \text{The Holy Spirit}\).
+The same candidates, greatness relation, actuality predicate, and unique
+\(g\) also admit a one-person interpretation in Lean. The ontological
+argument therefore leaves the number of persons undetermined. Aquinas
+makes the corresponding distinction in theology. In
+\href{https://www.newadvent.org/summa/1032.htm\#article1}{\emph{Summa Theologiae} I, q. 32, a. 1},
+he treats the Trinity as known by revelation and allows reason to
+clarify what faith confesses. Here Anselm's reconstructed argument
+supplies an actuality result under its premises, and the relations of
+origin come from the Trinitarian account. Their compatibility is a
+result about this formal model.
+\section{Lean and further reading}
+\label{sec:org3f426c0}
+The \href{MathematicalTheology.lean}{Lean 4 source} uses only Lean's
+core library and is reproduced in the \hyperref[sec:org6bf613e]{appendix}. Run
+\texttt{make check} in this directory. The main results are \texttt{anselm},
+\texttt{jointModel}, \texttt{oneSpiration}, and \texttt{sameOntologyWithoutTrinity}. The
+slice calculation is given in the article. For categorical background,
+see Tom Leinster's
+\href{https://arxiv.org/abs/1612.09375}{\emph{Basic Category Theory}} and Emily
+Riehl's
+\href{https://emilyriehl.github.io/files/context.pdf}{\emph{Category Theory in Context}}.
 
-If "is" was the normal \(=\) sign, then we could prove something false.
+\appendix
+\section{Lean formalization}
+\label{sec:org6bf613e}
+\begin{lstlisting}[language=lean,numbers=none]
+/- A reconstruction of Proslogion II and a finite, Thomistic-inspired model.
+   Run with `lean MathematicalTheology.lean` (Lean 4, core library only). -/
+namespace MathematicalTheology
 
-To avoid false arguments like the above, we have to define "Is" in a precise way.
-\subsection{Definitions of "Is":}
-\label{sec:org109becd}
+universe u v w
 
-\subsubsection{Definition of "\(\text{Divine Person}\) is God"}
-\label{sec:org02b50cd}
+/-- C ranges over conceivable candidates. Actual says which are realized. -/
+structure Ontology (C : Type u) where
+  Actual : C → Prop
+  Greater : C → C → Prop
 
-We define the following functors:
+def Ontology.Unsurpassable {C : Type u} (O : Ontology C) (c : C) : Prop :=
+  ∀ d, ¬ O.Greater d c
 
-\begin{itemize}
-\item \(\text{Is}_F : \mathcal{G}\downarrow F \to \mathcal{G}\)
-\item \(\text{Is}_S : \mathcal{G}\downarrow S \to \mathcal{G}\)
-\item \(\text{Is}_H : \mathcal{G}\downarrow H \to \mathcal{G}\)
-\end{itemize}
+def Ontology.Bridge {C : Type u} (O : Ontology C) : Prop :=
+  ∀ c, ¬ O.Actual c → ∃ d, O.Greater d c
 
-The way we defined \(\mathcal{G}\) means that \textbf{the whole category} is God. The objects, like \(F\) are not
-equal to the whole, but they are equivalent the above precise sense.
-\subsubsection{Proof that \(\text{Is}_x\) avoids the transitivity error}
-\label{sec:org4b2f95e}
+def Ontology.Divine {C : Type u} (O : Ontology C) (c : C) : Prop :=
+  O.Actual c ∧ O.Unsurpassable c
 
-The \(\text{Is}_F\) functor asserts that the Father is equivalent to God.
+/-- The chapter II reductio. The bridge is a premise, and only its instance at g is used. -/
+theorem anselm {C : Type u} (O : Ontology C) (g : C)
+    (maximal : O.Unsurpassable g) (bridge : O.Bridge) : O.Divine g := by
+  refine ⟨Classical.byContradiction ?_, maximal⟩
+  intro unreal
+  obtain ⟨d, greater⟩ := bridge g unreal
+  exact maximal d greater
 
-The \(\text{Is}_S\) functor asserts that the Son is equivalent to God.
+/-- Classically, the bridge says exactly that every unsurpassable candidate is actual. -/
+theorem bridgeIffAllMaximaActual {C : Type u} (O : Ontology C) :
+    O.Bridge ↔ ∀ c, O.Unsurpassable c → O.Actual c := by
+  constructor
+  · intro bridge c maximal
+    exact (anselm O c maximal bridge).1
+  · intro maxima c unreal
+    apply Classical.byContradiction
+    intro noGreater
+    apply unreal
+    exact maxima c (fun d greater => noGreater ⟨d, greater⟩)
 
-\begin{center}
-\includegraphics[width=.9\linewidth]{./no-transitive.png}
-\end{center}
+/-- A model of the two premises with one actual unsurpassable candidate.
+    An ordinary candidate is actual too, so actuality and divinity differ. -/
+inductive Candidate where
+  | imagined | ordinary | unsurpassable
+  deriving DecidableEq
 
-The diagram above says that "The Father is God" and that "The Son is God", but it does not say that
-"The Father is the Son".
+def rank : Candidate → Nat
+  | .imagined => 0
+  | .ordinary => 1
+  | .unsurpassable => 2
 
-The Father \(F\) is \emph{consubstantial with} (\(\stackrel{\dagger}{=}\)) The Son \(S\):
+def exampleOntology : Ontology Candidate where
+  Actual c := c ≠ .imagined
+  Greater d c := rank c < rank d
 
-$$\stackrel{\dagger}{=}_{FS} : F \to S$$
+theorem exampleMaximal : exampleOntology.Unsurpassable .unsurpassable := by
+  intro d
+  change ¬ rank .unsurpassable < rank d
+  cases d <;> decide
 
-But the \(\stackrel{\dagger}{=}_{FS} : F \to S\) and \(\text{Is}_S : \mathcal{G}\downarrow S \to \mathcal{G}\) arrows
-don't compose. Graphically:
+theorem exampleBridge : exampleOntology.Bridge := by
+  intro c unreal
+  change ¬ (c ≠ .imagined) at unreal
+  cases c with
+  | imagined =>
+    refine ⟨.unsurpassable, ?_⟩
+    change rank .imagined < rank .unsurpassable
+    decide
+  | ordinary => exact False.elim (unreal (by decide))
+  | unsurpassable => exact False.elim (unreal (by decide))
 
-\begin{center}
-\includegraphics[width=.9\linewidth]{./f-is-not-s.png}
-\end{center}
+/-- Maximality alone leaves open whether the maximal candidate is actual. -/
+def withoutBridge : Ontology Candidate :=
+  { exampleOntology with Actual := fun c => c = .ordinary }
 
-From the above diagram, you can see that you cannot find a path from \(F\) to \(S\) that goes through \(\mathcal{G}\),
-this is how the above definition avoids the transitivity error.
-\section{Sources}
-\label{sec:org717892e}
-\subsection{BCT}
-\label{sec:orge9d2214}
-\href{https://arxiv.org/pdf/1612.09375\#page=18}{\emph{Basic Category Theory} by Tom Leinster}
-\subsection{CTIC}
-\label{sec:org4989c75}
-\href{https://emilyriehl.github.io/files/context.pdf}{\emph{Category Theory in Context} by Emily Riehl}
-\subsection{CCC}
-\label{sec:org4ae31f1}
-\href{https://www.vatican.va/archive/ENG0015/\_INDEX.HTM}{\emph{Catechism of the Catholic Church}}
+theorem maximalWithoutActuality :
+    withoutBridge.Unsurpassable .unsurpassable ∧
+      ¬ (∃ c, withoutBridge.Divine c) := by
+  refine ⟨exampleMaximal, ?_⟩
+  intro ⟨c, actual, maximal⟩
+  change c = .ordinary at actual
+  subst c
+  exact maximal .unsurpassable (by
+    change rank .ordinary < rank .unsurpassable
+    decide)
+
+/-- Existence and uniqueness are separate claims. Two incomparable actual
+    candidates can both be unsurpassable while satisfying the bridge. -/
+theorem premisesAllowTwoMaxima :
+    ∃ O : Ontology Bool, O.Bridge ∧ O.Divine false ∧ O.Divine true := by
+  let O : Ontology Bool := ⟨fun _ => True, fun _ _ => False⟩
+  exact ⟨O, fun _ unreal => False.elim (unreal trivial),
+    ⟨trivial, fun _ h => h⟩, ⟨trivial, fun _ h => h⟩⟩
+
+/-- The inhabitant of this subtype furnishes the shared essence in the model. -/
+def sharedEssence : {c // exampleOntology.Divine c} :=
+  ⟨.unsurpassable, anselm exampleOntology .unsurpassable exampleMaximal exampleBridge⟩
+
+theorem uniqueSharedEssence (e : {c // exampleOntology.Divine c}) : e = sharedEssence := by
+  apply Subtype.ext
+  obtain ⟨c, actual, maximal⟩ := e
+  change c = Candidate.unsurpassable
+  cases c with
+  | imagined => exact False.elim (actual rfl)
+  | ordinary =>
+    apply False.elim
+    apply maximal .unsurpassable
+    change rank .ordinary < rank .unsurpassable
+    decide
+  | unsurpassable => rfl
+
+def ExactlyThree (P : Type v) : Prop :=
+  ∃ f s h : P, f ≠ s ∧ f ≠ h ∧ s ≠ h ∧ ∀ p : P, p = f ∨ p = s ∨ p = h
+
+inductive Person where
+  | father | son | spirit
+  deriving DecidableEq
+
+theorem exactlyThreePersons : ExactlyThree Person := by
+  refine ⟨.father, .son, .spirit, by decide, by decide, by decide, ?_⟩
+  intro p
+  cases p <;> simp
+
+def essence (_ : Person) : {c // exampleOntology.Divine c} := sharedEssence
+
+def Consubstantial (p q : Person) : Prop := essence p = essence q
+
+/- The groupoid of a map e has a unique arrow precisely when the images agree. -/
+namespace EssenceGroupoid
+
+variable {P : Type v} {E : Type w} (e : P → E)
+
+def Hom (p q : P) : Type := PLift (e p = e q)
+
+def identity (p : P) : Hom e p p := ⟨rfl⟩
+
+def compose {p q r : P} (f : Hom e p q) (g : Hom e q r) : Hom e p r :=
+  ⟨f.down.trans g.down⟩
+
+def inverse {p q : P} (f : Hom e p q) : Hom e q p := ⟨f.down.symm⟩
+
+instance homSubsingleton (p q : P) : Subsingleton (Hom e p q) :=
+  ⟨fun ⟨_⟩ ⟨_⟩ => rfl⟩
+
+theorem leftIdentity {p q : P} (f : Hom e p q) :
+    compose e (identity e p) f = f := Subsingleton.elim _ _
+
+theorem rightIdentity {p q : P} (f : Hom e p q) :
+    compose e f (identity e q) = f := Subsingleton.elim _ _
+
+theorem associative {p q r s : P} (f : Hom e p q) (g : Hom e q r) (h : Hom e r s) :
+    compose e (compose e f g) h = compose e f (compose e g h) := Subsingleton.elim _ _
+
+theorem inverseLaws {p q : P} (f : Hom e p q) :
+    compose e f (inverse e f) = identity e p ∧
+      compose e (inverse e f) f = identity e q :=
+  ⟨Subsingleton.elim _ _, Subsingleton.elim _ _⟩
+
+end EssenceGroupoid
+
+theorem allConsubstantial (p q : Person) : Consubstantial p q := rfl
+
+/-- The two processions can be represented by two terms. Spiration has
+    joint source participation and a single term for the procession. -/
+inductive Procession where
+  | generation | spiration
+  deriving DecidableEq
+
+def termOf : Procession → Person
+  | .generation => .son
+  | .spiration => .spirit
+
+def sharesInSource : Procession → Person → Prop
+  | .generation, p => p = .father
+  | .spiration, p => p = .father ∨ p = .son
+
+theorem oneSpiration :
+    termOf .spiration = .spirit ∧
+      (∀ a, termOf a = .spirit → a = .spiration) ∧
+      sharesInSource .spiration .father ∧ sharesInSource .spiration .son :=
+  by
+    refine ⟨rfl, ?_, Or.inl rfl, Or.inr rfl⟩
+    intro a h
+    cases a <;> cases h <;> rfl
+
+inductive RelationOfOrigin where
+  | paternity | filiation | activeSpiration | passiveSpiration
+
+def HasRelation : Person → RelationOfOrigin → Prop
+  | p, .paternity => sharesInSource .generation p
+  | p, .filiation => p = termOf .generation
+  | p, .activeSpiration => sharesInSource .spiration p
+  | p, .passiveSpiration => p = termOf .spiration
+
+theorem relationsDistinguish (p q : Person)
+    (same : ∀ r, HasRelation p r ↔ HasRelation q r) : p = q := by
+  cases p with
+  | father => exact ((same .paternity).mp rfl).symm
+  | son => exact ((same .filiation).mp rfl).symm
+  | spirit => exact ((same .passiveSpiration).mp rfl).symm
+
+/-- Anselm's premises, one actual unsurpassable candidate and three distinct
+    consubstantial persons with different relations of origin hold together. -/
+theorem jointModel :
+    exampleOntology.Bridge ∧ (∀ e : {c // exampleOntology.Divine c}, e = sharedEssence) ∧
+      ExactlyThree Person ∧ ∀ p q : Person,
+        Consubstantial p q ∧ ((∀ r, HasRelation p r ↔ HasRelation q r) → p = q) :=
+  ⟨exampleBridge, uniqueSharedEssence, exactlyThreePersons,
+    fun p q => ⟨allConsubstantial p q, relationsDistinguish p q⟩⟩
+
+/-- The same ontology and the very same essence admit a one-person model. -/
+theorem sameOntologyWithoutTrinity :
+    ∃ e : Unit → {c // exampleOntology.Divine c}, (∀ p, e p = sharedEssence) ∧
+      ¬ ExactlyThree Unit := by
+  refine ⟨fun _ => sharedEssence, fun _ => rfl, ?_⟩
+  intro ⟨f, s, _, distinct, _⟩
+  exact distinct (Subsingleton.elim f s)
+
+end MathematicalTheology
+\end{lstlisting}
 \end{document}

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<language name="Lean" section="Sources" extensions="*.lean" version="1" kateversion="5.0">
+  <highlighting>
+    <list name="keywords">
+      <item>namespace</item>
+      <item>universe</item>
+      <item>structure</item>
+      <item>where</item>
+      <item>def</item>
+      <item>theorem</item>
+      <item>by</item>
+      <item>fun</item>
+      <item>inductive</item>
+      <item>deriving</item>
+      <item>variable</item>
+      <item>instance</item>
+      <item>end</item>
+      <item>with</item>
+      <item>let</item>
+      <item>Type</item>
+      <item>Prop</item>
+    </list>
+    <list name="tactics">
+      <item>intro</item>
+      <item>apply</item>
+      <item>refine</item>
+      <item>obtain</item>
+      <item>change</item>
+      <item>cases</item>
+      <item>decide</item>
+      <item>constructor</item>
+      <item>exact</item>
+      <item>subst</item>
+      <item>simp</item>
+      <item>rfl</item>
+      <item>trivial</item>
+    </list>
+    <contexts>
+      <context name="Code" attribute="Normal" lineEndContext="#stay">
+        <Detect2Chars char="/" char1="-" attribute="Comment" context="Block comment"/>
+        <Detect2Chars char="-" char1="-" attribute="Comment" context="Line comment"/>
+        <DetectChar char="&quot;" attribute="String" context="String"/>
+        <keyword String="keywords" attribute="Keyword" context="#stay"/>
+        <keyword String="tactics" attribute="Tactic" context="#stay"/>
+        <Int attribute="Number" context="#stay"/>
+      </context>
+      <context name="Block comment" attribute="Comment" lineEndContext="#stay">
+        <Detect2Chars char="/" char1="-" attribute="Comment" context="Block comment"/>
+        <Detect2Chars char="-" char1="/" attribute="Comment" context="#pop"/>
+      </context>
+      <context name="Line comment" attribute="Comment" lineEndContext="#pop"/>
+      <context name="String" attribute="String" lineEndContext="#stay">
+        <HlCStringChar attribute="String" context="#stay"/>
+        <DetectChar char="&quot;" attribute="String" context="#pop"/>
+      </context>
+    </contexts>
+    <itemDatas>
+      <itemData name="Normal" defStyleNum="dsNormal"/>
+      <itemData name="Comment" defStyleNum="dsComment"/>
+      <itemData name="String" defStyleNum="dsString"/>
+      <itemData name="Keyword" defStyleNum="dsKeyword"/>
+      <itemData name="Tactic" defStyleNum="dsBuiltIn"/>
+      <itemData name="Number" defStyleNum="dsDecVal"/>
+    </itemDatas>
+  </highlighting>
+</language>

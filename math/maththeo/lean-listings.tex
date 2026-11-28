@@ -1,0 +1,36 @@
+\usepackage{listings,xcolor}
+
+\definecolor{leanKeyword}{HTML}{134A8E}
+\definecolor{leanTactic}{HTML}{72378A}
+\definecolor{leanComment}{HTML}{486750}
+\definecolor{leanString}{HTML}{8C392E}
+
+\lstdefinelanguage{lean}{
+  sensitive=true,
+  morekeywords={namespace,universe,structure,where,def,theorem,by,fun,
+    inductive,deriving,variable,instance,end,with,let,Type,Prop},
+  morekeywords=[2]{intro,apply,refine,obtain,change,cases,decide,constructor,
+    exact,subst,simp,rfl,trivial},
+  morecomment=[l]{--},
+  morecomment=[n]{/-}{-/},
+  morestring=[b]"
+}
+
+\lstset{
+  basicstyle=\footnotesize\ttfamily\linespread{0.96}\selectfont,
+  keywordstyle=\color{leanKeyword},
+  keywordstyle=[2]\color{leanTactic},
+  commentstyle=\color{leanComment},
+  stringstyle=\color{leanString},
+  keepspaces=true,
+  showstringspaces=false,
+  breaklines=true,
+  breakatwhitespace=true,
+  columns=fullflexible,
+  literate=
+    {¬}{{\(\neg\)}}1 {·}{{\textperiodcentered}}1
+    {→}{{\(\to\)}}1 {↔}{{\(\leftrightarrow\)}}1
+    {∀}{{\(\forall\)}}1 {∃}{{\(\exists\)}}1
+    {∧}{{\(\land\)}}1 {∨}{{\(\lor\)}}1 {≠}{{\(\ne\)}}1
+    {⟨}{{\(\langle\)}}1 {⟩}{{\(\rangle\)}}1
+}

@@ -9,3 +9,19 @@ img {
     padding: 5px;
     font-size: 20px;
 }
+pre {
+    overflow-x: auto;
+}
+code.lean span.kw {
+    color: #134a8e;
+}
+code.lean span.bu {
+    color: #72378a;
+}
+code.lean span.co {
+    color: #486750;
+}
+code.lean span.st,
+code.lean span.dv {
+    color: #8c392e;
+}

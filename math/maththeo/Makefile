@@ -1,21 +1,15 @@
-# Makefile for math_theo document
-# Builds both PDF and HTML versions with proper tikz-cd diagram backgrounds
-
 TEXFILE = math_theo.tex
-BASENAME = math_theo
-PDF_OUTPUT = $(BASENAME).pdf
-HTML_OUTPUT = $(BASENAME).html
+PDF_OUTPUT = math_theo.pdf
+HTML_OUTPUT = math_theo.html
 
-# LaTeX compiler
 LATEX = pdflatex
 LATEX_FLAGS = -interaction=nonstopmode -halt-on-error
-
-# Pandoc settings
 PANDOC = pandoc
-PANDOC_FLAGS = --from latex --to html5 --standalone --mathjax
-PANDOC_CSS = --css style.css
+PANDOC_FLAGS = --from latex --to html5 --standalone --mathjax --toc
+LEAN = lean
+LEANFILE = MathematicalTheology.lean
 
-.PHONY: all pdf html clean
+.PHONY: all pdf html check clean clean-pdf clean-html help
 
 all: pdf html
 
@@ -23,42 +17,32 @@ pdf: $(PDF_OUTPUT)
 
 html: $(HTML_OUTPUT)
 
-$(PDF_OUTPUT): $(TEXFILE)
-	@echo "Building PDF version..."
+$(PDF_OUTPUT): $(TEXFILE) $(LEANFILE) lean-listings.tex
 	$(LATEX) $(LATEX_FLAGS) $(TEXFILE)
-	$(LATEX) $(LATEX_FLAGS) $(TEXFILE)  # Run twice for cross-references
-	@echo "PDF built successfully: $(PDF_OUTPUT)"
+	$(LATEX) $(LATEX_FLAGS) $(TEXFILE)
 
-$(HTML_OUTPUT): $(TEXFILE)
-	@echo "Building HTML version..."
-	# Create a temporary version with web background colors
-	sed 's/\\printtrue/\\webtrue\\def\\webversion{}/g' $(TEXFILE) > $(BASENAME)-web.tex
-	$(LATEX) $(LATEX_FLAGS) $(BASENAME)-web.tex
-	$(LATEX) $(LATEX_FLAGS) $(BASENAME)-web.tex  # Run twice for cross-references
-	$(PANDOC) $(PANDOC_FLAGS) $(PANDOC_CSS) $(BASENAME)-web.tex -o $(HTML_OUTPUT)
-	@echo "HTML built successfully: $(HTML_OUTPUT)"
-	# Clean up temporary files
-	rm -f $(BASENAME)-web.*
+$(HTML_OUTPUT): $(TEXFILE) $(LEANFILE) lean-listings.tex lean.xml style.css
+	$(PANDOC) $(PANDOC_FLAGS) --syntax-definition=lean.xml --metadata lang=en --css style.css $(TEXFILE) -o $(HTML_OUTPUT)
+
+check:
+	$(LEAN) $(LEANFILE)
 
 clean:
-	rm -f *.aux *.log *.out *.toc *.nav *.snm *.vrb *.fls *.fdb_latexmk *.synctex.gz
-	rm -f $(BASENAME)-web.*
+	rm -f math_theo.aux math_theo.log math_theo.out math_theo.toc
 	rm -f $(PDF_OUTPUT) $(HTML_OUTPUT)
 
-# Individual clean targets
 clean-pdf:
 	rm -f $(PDF_OUTPUT)
 
 clean-html:
 	rm -f $(HTML_OUTPUT)
 
-# Help target
 help:
 	@echo "Available targets:"
-	@echo "  all      - Build both PDF and HTML versions"
-	@echo "  pdf      - Build PDF version only"
-	@echo "  html     - Build HTML version only"
-	@echo "  clean    - Remove all generated files"
-	@echo "  clean-pdf - Remove PDF output only"
-	@echo "  clean-html - Remove HTML output only"
-	@echo "  help     - Show this help message"
+	@echo "  all        Build the PDF and HTML editions"
+	@echo "  pdf        Build the PDF edition"
+	@echo "  html       Build the HTML edition"
+	@echo "  check      Check the Lean formalization"
+	@echo "  clean      Remove generated editions and LaTeX build files"
+	@echo "  clean-pdf  Remove the PDF edition"
+	@echo "  clean-html Remove the HTML edition"
