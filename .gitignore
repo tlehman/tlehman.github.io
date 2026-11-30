@@ -15,3 +15,4 @@ shell/texsh/vendor/
 _editor/node_modules/
 _editor/dist/
 __pycache__/
+shell/ccc/vendor/

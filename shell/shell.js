@@ -202,6 +202,7 @@ class Shell {
     this.fs = fs;
     this.status = 0;
     this.modules = new WeakMap();
+    this.loading = new Set(); // /bin names whose wasm is still downloading
     this.env = {
       HOME, USER, LOGNAME: USER, HOSTNAME: HOST, SHELL: '/bin/sh', PATH: '/bin',
       TERM: 'xterm-256color', LANG: 'en_US.UTF-8', PWD: HOME, OLDPWD: HOME,
@@ -467,6 +468,7 @@ class Shell {
     if (builtin) return builtin.call(this, argv, say, err, io) ?? 0;
 
     const path = this.which(name);
+    if (!path && this.loading.has(name)) { err(`${name}: still downloading, try again in a moment\n`); return 127; }
     if (!path) { err(`sh: ${name}: command not found\n`); return 127; }
     let found;
     try { found = this.fs.lookup(path); } catch (e) { err(`sh: ${name}: ${strerror(e)}\n`); return 127; }
@@ -643,8 +645,9 @@ function texshLine(shell, line, say, err, interactive, tty = true) {
 
 const HELP = `\x1b[1mweb@tobi\x1b[0m: a shell in your browser.
 
-The commands in /bin are one C program compiled to WebAssembly (WASI),
-running against an in-memory filesystem. Changes vanish on reload.
+The commands in /bin are one C program, plus ccc in Go, compiled to
+WebAssembly (WASI) and running against an in-memory filesystem. Changes
+vanish on reload.
 
   \x1b[1;32mls\x1b[0m cat tree grep head tail wc sort uniq rev echo seq date uname
   mkdir rmdir touch rm cp mv ln readlink stat basename dirname env
@@ -653,6 +656,10 @@ running against an in-memory filesystem. Changes vanish on reload.
   \x1b[1mtexsh\x1b[0m              LaTeX math shell (github.com/tlehman/texsh): type
                      $\\frac{1}{2}$ to render it, \`help\` inside for more
   \x1b[1mtexsh -c\x1b[0m '$x^2$'   render one line and return
+
+  \x1b[1mccc\x1b[0m 2765           a paragraph of the Catechism of the Catholic Church
+                     (Go, github.com/tlehman/ccc); \`ccc begin\`, \`ccc next\`
+                     read it in order, \`ccc all | grep -i mercy\` searches
 
 Pipes (|), redirects (> >> < 2>), && || ; quoting, $VARS and globs work.
 Links are clickable; \`open NAME\` or \`cd\` into one follows it.
@@ -968,6 +975,27 @@ function attachInput(term, shell) {
   return { prompt, submit };
 }
 
+// Install a large program in /bin once its base64 script (built like
+// coreutils.wasm.js, so it works from file:// too) has downloaded, without
+// holding up the prompt.
+function loadBinary(fs, shell, name, src, global) {
+  shell.loading.add(name);
+  const script = document.createElement('script');
+  script.src = src;
+  script.onload = async () => {
+    try {
+      const wasm = Uint8Array.from(atob(window[global]), (c) => c.charCodeAt(0));
+      delete window[global];
+      const module = await WebAssembly.compile(wasm);
+      fs.writeFile(`/bin/${name}`, wasm);
+      shell.modules.set(wasm, module);
+    } catch (e) { console.error(`${name}:`, e); }
+    shell.loading.delete(name);
+  };
+  script.onerror = () => { shell.loading.delete(name); };
+  document.body.append(script);
+}
+
 async function boot() {
   const root = document.getElementById('term');
   const term = new Terminal(root);
@@ -991,6 +1019,7 @@ async function boot() {
 
   const { prompt, submit } = attachInput(term, shell);
   prompt();
+  loadBinary(fs, shell, 'ccc', './ccc.wasm.js', 'CCC_WASM');
   if (!matchMedia('(pointer: coarse)').matches) term.input.focus({ preventScroll: true });
 
   // type `ls` for the visitor

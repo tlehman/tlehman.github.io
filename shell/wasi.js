@@ -1,6 +1,7 @@
 // wasi.js -- an in-memory filesystem and a WASI preview1 host for it.
 //
-// Just enough of wasi_snapshot_preview1 to run coreutils.wasm: argv/env,
+// Just enough of wasi_snapshot_preview1 to run coreutils.wasm and Go's
+// GOOS=wasip1 binaries (ccc): argv/env,
 // clocks, stdio, and path/fd operations against the tree in `FS`. The
 // filesystem root "/" is preopened as fd 3. Exposed as window.WASI.
 
@@ -229,6 +230,19 @@ class Process {
       clock_res_get: (id, ptr) => { this.view.setBigUint64(ptr, 1000000n, true); },
       random_get: (ptr, len) => { crypto.getRandomValues(this.bytes.subarray(ptr, ptr + len)); },
       sched_yield: () => {},
+      // Go's runtime imports this for timers. A synchronous host cannot
+      // sleep, so every subscription (clock or fd) fires at once.
+      poll_oneoff: (subs, events, n, nevents) => {
+        const v = this.view;
+        for (let i = 0; i < n; i++) {
+          const sub = subs + i * 48, ev = events + i * 32;
+          v.setBigUint64(ev, v.getBigUint64(sub, true), true);
+          v.setUint16(ev + 8, E.SUCCESS, true);
+          v.setUint8(ev + 10, v.getUint8(sub + 8));
+          for (let k = 11; k < 32; k++) v.setUint8(ev + k, 0);
+        }
+        v.setUint32(nevents, n, true);
+      },
       proc_exit: (code) => { throw new Exit(code); },
 
       fd_write: (fd, iovs, n, nwritten) => {
