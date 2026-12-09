@@ -1,0 +1,12 @@
+{"cells": {
+  "33,17": {"group":"2^3","source":"toda"},
+  "34,17": {"group":"2^5","source":"toda"},
+  "35,17": {"group":"8^2⋅2","source":"toda"},
+  "36,17": {"group":"264⋅2^2","source":"toda"},
+  "35,18": {"group":"∞⋅2^4","source":"toda"},
+  "36,18": {"group":"8⋅4⋅2","source":"toda"},
+  "37,18": {"group":"264⋅2","source":"toda"},
+  "37,19": {"group":"8⋅2^2","source":"toda"},
+  "38,19": {"group":"264⋅2","source":"toda"},
+  "39,20": {"group":"∞⋅264⋅2","source":"toda"}
+}}

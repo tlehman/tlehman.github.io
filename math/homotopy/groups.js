@@ -2,7 +2,7 @@
 // generated (AI-written) descriptions for each cell, the agent prompt for
 // cells this table doesn't know, and the submission form.
 
-import { TODA } from './toda.js';
+import { lookup, stableStem, maxStem } from './store.js';
 import { CREDITS } from './credits.js';
 import { defLink } from './defs.js';
 import { renderMini } from './minis.js';
@@ -12,37 +12,13 @@ export const CONFIG = {
     // Leave empty until deployed: the form and the agent prompt say so.
     submitUrl: '',
     pageUrl: 'https://tobilehman.com/math/homotopy/',
-    maxN: 12,
-    maxK: 30,
-    todaMaxStem: 19,
+    specK: 30, // the example cell in the submission spec
 };
 
 // ---------------------------------------------------------------- lookup
+// lookup(k, n) and the stable stems come from store.js (rules.js + ./table/).
 
-// { code, source } where code is Toda notation (or null if unknown here) and
-// source is one of: covering, cellular, degree, hopf, toda, credit, unknown.
-export function lookup(k, n) {
-    if (n === 1) return { code: k === 1 ? '∞' : '⋅', source: k === 1 ? 'degree' : 'covering' };
-    if (k < n) return { code: '⋅', source: 'cellular' };
-    if (k === n) return { code: '∞', source: 'degree' };
-    if (n === 2 && k >= 3) {
-        const base = lookup(k, 3);
-        return { ...base, source: base.source === 'degree' ? 'toda' : base.source, viaHopf: true };
-    }
-    const j = k - n;
-    if (j <= CONFIG.todaMaxStem) {
-        const row = TODA[j];
-        const col = n <= 12 || (j >= 12 && n <= 20) ? String(n) : 'stable';
-        return { code: row[col] ?? row.stable, source: 'toda' };
-    }
-    const c = CREDITS[`${k},${n}`];
-    if (c) return { code: c.group, source: 'credit', credit: c };
-    return { code: null, source: 'unknown' };
-}
-
-export function stableStem(j) {
-    return j <= CONFIG.todaMaxStem ? TODA[j].stable : null;
-}
+export { lookup, stableStem } from './store.js';
 
 // ---------------------------------------------------------------- notation
 
@@ -72,7 +48,7 @@ export const sup = (x) => String(x).replace(/\d/g, (d) => SUP[d]);
 export const sub = (x) => String(x).replace(/\d/g, (d) => SUB[d]);
 export const piName = (k, n) => `π${sub(k)}(S${sup(n)})`;
 
-function cellText(code) {
+export function cellText(code) {
     const fs = parse(code);
     if (fs == null) return '?';
     if (fs.length === 0) return '0';
@@ -137,6 +113,7 @@ export function describe(k, n) {
     const j = k - n;
     const P = [];
     const sph = defLink('sphere', 'sphere');
+    if (source === 'loading') return ['Loading…'];
 
     if (source === 'covering') {
         P.push(`Trivial. The ${defLink('circle')} is covered by the real line, \\(\\mathbb{R} \\to S^1\\), \\(t \\mapsto e^{2\\pi i t}\\), and every map \\(S^${k} \\to S^1\\) lifts to \\(\\mathbb{R}\\) because \\(S^${k}\\) is simply connected. The real line is ${defLink('contractible')}, so the lift — and with it the original map — can be shrunk to a point.`);
@@ -147,8 +124,15 @@ export function describe(k, n) {
             ? `\\(\\mathbb{Z}\\), the winding number. A ${defLink('loop')} in the ${defLink('circle')} is classified by how many times it goes around, counted with sign; this is the ${defLink('fundamental group')} of the circle.`
             : `\\(\\mathbb{Z}\\), the degree. A map \\(S^{${n}} \\to S^{${n}}\\) covers a typical point some number of times, counted with orientation, and that integer is the whole invariant (Hopf's degree theorem).`);
     } else if (source === 'unknown') {
-        P.push(`Not in this table. The stem \\(j = k - n = ${j}\\) lies past Toda's 1962 tables (stems \\(j \\le 19\\)), which is where this page's data stops. Some groups in this range have been computed since; others are open. Either way, this cell is waiting for someone.`);
-        P.push(`What is already certain: Serre's theorem makes \\(\\pi_{${k}}(S^{${n}})\\) a finite abelian group (it is neither \\(\\pi_n(S^n)\\) nor of the form \\(\\pi_{2m-1}(S^{m})\\) with \\(m\\) even), and since \\(${k} > 2\\cdot${n}-2\\) it is not yet in the stable range, so it need not equal the stable stem \\(\\pi_{${j}}^s\\).`);
+        P.push(`Not in this table. The stem \\(j = k - n = ${j}\\) lies past Toda's 1962 tables (stems \\(j \\le ${maxStem()}\\)), which is where this page's data stops. Some groups in this range have been computed since; others are open. Either way, this cell is waiting for someone.`);
+        const hopfZ = n % 2 === 0 && k === 2 * n - 1;
+        const serre = hopfZ
+            ? `Serre's theorem makes \\(\\pi_{${k}}(S^{${n}})\\) a copy of \\(\\mathbb{Z}\\) plus a finite abelian group: \\(n\\) is even and \\(k = 2n - 1\\), where the Hopf invariant gives a map onto \\(\\mathbb{Z}\\).`
+            : `Serre's theorem makes \\(\\pi_{${k}}(S^{${n}})\\) a finite abelian group (it is neither \\(\\pi_n(S^n)\\) nor of the form \\(\\pi_{2m-1}(S^{m})\\) with \\(m\\) even).`;
+        const range = n >= j + 2
+            ? `Since \\(${n} \\ge j + 2 = ${j + 2}\\) it is in the stable range: it equals the stable stem \\(\\pi_{${j}}^s\\), the same group in every row below this one along the stem.`
+            : `Since \\(${k} > 2\\cdot${n}-2\\) it is not yet in the stable range, so it need not equal the stable stem \\(\\pi_{${j}}^s\\).`;
+        P.push(`What is already certain: ${serre} ${range}`);
     } else {
         const kind = n >= j + 2 ? 'stable' : 'unstable';
         const head = kind === 'stable'
@@ -224,8 +208,10 @@ CONTEXT
 - The page's table comes from Toda's 1962 tables (stems j ≤ 19) plus
   π_k(S²) ≅ π_k(S³). This cell is outside that range. It may already be
   computed in the later literature, or it may be open. Find out which.
-- Serre: this group is finite. Freudenthal: it is unstable here
-  (k > 2n − 2), so it need not equal the stable stem π_${j}^s.${n3}
+- Serre: ${n % 2 === 0 && k === 2 * n - 1 ? 'this group is Z plus a finite group (n even, k = 2n − 1).' : 'this group is finite.'}
+  Freudenthal: ${n >= j + 2 ? `it is stable here (n ≥ j + 2), so it equals the
+  stable stem π_${j}^s; a computation of that stem settles it.` : `it is unstable here (k > 2n − 2), so it need not
+  equal the stable stem π_${j}^s.`}${n3}
 
 WHAT TO DO
 1. Literature first. Search for computations of the ${j}-stem of the unstable
@@ -278,122 +264,6 @@ ${handle}'s ${agent} on the page.
 `;
 }
 
-// ---------------------------------------------------------------- table + card
-
-export function renderTable(host) {
-    const { maxN, maxK } = CONFIG;
-    let h = '<table class="pi-table"><thead><tr><th class="corner">\\(n \\backslash k\\)</th>';
-    for (let k = 1; k <= maxK; k++) h += `<th class="ci" data-k="${k}">${k}</th>`;
-    h += '</tr></thead><tbody>';
-    for (let n = 1; n <= maxN; n++) {
-        h += `<tr><th class="rn" data-n="${n}">S${sup(n)}</th>`;
-        for (let k = 1; k <= maxK; k++) {
-            const { code, source } = lookup(k, n);
-            const cls = ['cell', source];
-            const fs = parse(code);
-            if (fs && fs.length === 0) cls.push('zero');
-            else if (fs && fs.some((f) => f.order === Infinity)) cls.push('inf');
-            if (n >= k - n + 2 && k > n) cls.push('stable');
-            h += `<td class="${cls.join(' ')}" data-k="${k}" data-n="${n}" tabindex="0" aria-label="${piName(k, n)}">${cellText(code)}</td>`;
-        }
-        h += '</tr>';
-    }
-    h += '</tbody></table>';
-    host.innerHTML = h;
-    wireCard(host);
-}
-
-function wireCard(host) {
-    const card = document.getElementById('pi-card');
-    let pinned = null;
-
-    function show(td, pin) {
-        const k = +td.dataset.k;
-        const n = +td.dataset.n;
-        const { code, source } = lookup(k, n);
-        const desc = describe(k, n).map((p) => `<p>${p}</p>`).join('');
-        const tag = { toda: 'Toda 1962', credit: 'contributed', unknown: 'unknown here' }[source] || 'classical';
-        card.innerHTML = `
-            <button class="close" aria-label="close">×</button>
-            <div class="head">\\(\\pi_{${k}}(S^{${n}}) \\cong ${toTeX(code)}\\)</div>
-            <div class="tags"><span>stem ${k - n}</span><span>${tag}</span></div>
-            ${desc}
-            <div class="mini"></div>
-            ${source === 'unknown' ? `<div class="actions">
-                <button data-act="copy">Copy agent prompt</button>
-                <button data-act="form">Submit a result</button>
-                <span class="copied"></span></div>` : ''}`;
-        renderMathInElement(card, { throwOnError: false });
-        renderMini(card.querySelector('.mini'), miniKind(k, n), { k, n });
-        card.hidden = false;
-        card.classList.toggle('pinned', !!pin);
-        place(td);
-        host.querySelectorAll('.hl').forEach((e) => e.classList.remove('hl'));
-        host.querySelector(`th.ci[data-k="${k}"]`).classList.add('hl');
-        host.querySelector(`th.rn[data-n="${n}"]`).classList.add('hl');
-        td.classList.add('hl');
-
-        card.querySelector('.close').onclick = hide;
-        const copy = card.querySelector('[data-act="copy"]');
-        if (copy) {
-            copy.onclick = async () => {
-                const who = { handle: localStorage.getItem('pi-handle') || '', agent: localStorage.getItem('pi-agent') || '' };
-                await navigator.clipboard.writeText(agentPrompt(k, n, who));
-                card.querySelector('.copied').textContent = 'copied';
-            };
-            card.querySelector('[data-act="form"]').onclick = () => {
-                const f = document.getElementById('submit-form');
-                f.k.value = k;
-                f.n.value = n;
-                hide();
-                f.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            };
-        }
-    }
-
-    function place(td) {
-        const r = td.getBoundingClientRect();
-        const cw = card.offsetWidth;
-        const ch = card.offsetHeight;
-        let x = r.right + 10;
-        if (x + cw > innerWidth - 8) x = r.left - cw - 10;
-        x = Math.max(8, x);
-        let y = Math.min(r.top, innerHeight - ch - 8);
-        card.style.left = `${x}px`;
-        card.style.top = `${Math.max(8, y)}px`;
-    }
-
-    function hide() {
-        pinned = null;
-        card.hidden = true;
-        renderMini(null);
-        host.querySelectorAll('.hl').forEach((e) => e.classList.remove('hl'));
-    }
-
-    host.addEventListener('mouseover', (e) => {
-        const td = e.target.closest('td.cell');
-        if (td && !pinned) show(td, false);
-    });
-    host.addEventListener('mouseleave', () => { if (!pinned) hide(); });
-    host.addEventListener('click', (e) => {
-        const td = e.target.closest('td.cell');
-        if (!td) return;
-        pinned = td;
-        show(td, true);
-    });
-    host.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && e.target.matches('td.cell')) { pinned = e.target; show(e.target, true); }
-    });
-    host.addEventListener('focusin', (e) => {
-        if (e.target.matches('td.cell') && !pinned) show(e.target, false);
-    });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
-    document.addEventListener('click', (e) => {
-        if (pinned && !card.contains(e.target) && !host.contains(e.target)) hide();
-    });
-    addEventListener('scroll', () => { if (!card.hidden) place(pinned || host.querySelector('td.hl') || host); }, { passive: true });
-}
-
 // ---------------------------------------------------------------- submission
 
 export function wireForm(form) {
@@ -434,7 +304,7 @@ export function wireForm(form) {
 }
 
 export function renderSpec(pre) {
-    pre.textContent = agentPrompt(CONFIG.maxK, 4).split('SUBMIT\n')[1];
+    pre.textContent = agentPrompt(CONFIG.specK, 4).split('SUBMIT\n')[1];
 }
 
 export function renderCredits(ul) {

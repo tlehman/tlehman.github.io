@@ -1,5 +1,6 @@
 import { DEFS, autoLink, renderGlossary } from './defs.js';
-import { renderTable, wireForm, renderSpec, renderCredits, agentPrompt } from './groups.js';
+import { wireForm, renderSpec, renderCredits, agentPrompt } from './groups.js';
+import { renderGrid } from './grid.js';
 import { basePointFigure, loopFigure, classFigure } from './figures2d.js';
 
 // ?edit on localhost turns the copy blocks into an editor (_draft/draft.py).
@@ -12,7 +13,7 @@ const copy = [...document.querySelectorAll('.copy')];
 for (const el of copy) el.classList.toggle('blank', el.textContent.trim() === '');
 if (!EDIT) autoLink(copy);
 
-renderTable($('#pi-table'));
+renderGrid($('#pi-table')); // async: loads ./table/index.json, then panes as they scroll in
 renderCredits($('#credit-list'));
 renderGlossary($('#glossary'));
 renderSpec($('#agent-spec'));

@@ -1,0 +1,8 @@
+{"cells": {
+  "33,14": {"group":"264⋅4⋅2","source":"toda"},
+  "33,15": {"group":"8^2⋅2","source":"toda"},
+  "34,15": {"group":"264⋅2^2","source":"toda"},
+  "33,16": {"group":"2^6","source":"toda"},
+  "34,16": {"group":"24⋅8^2⋅2","source":"toda"},
+  "35,16": {"group":"264⋅2^2","source":"toda"}
+}}
