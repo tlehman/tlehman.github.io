@@ -1,0 +1,68 @@
+/* Editor chrome for draft pages; loaded by /_draft/editor.js in ?edit mode. */
+
+body.editing .copy {
+    outline: 1px dashed #b0bccb;
+    outline-offset: 4px;
+    min-height: 1.6em;
+    position: relative;
+}
+body.editing .copy:focus { outline: 2px solid #2471a3; }
+body.editing .copy::after {
+    content: attr(data-copy);
+    position: absolute;
+    top: -1.1em;
+    right: 0;
+    font: 11px ui-monospace, Menlo, monospace;
+    color: #9aa7b4;
+    pointer-events: none;
+}
+body.editing main { padding-bottom: 8em; }
+.edit-bar {
+    position: fixed;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    z-index: 30;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+    padding: 6px 8px;
+    background: #fff;
+    border: 1px solid #999;
+    border-radius: 8px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1.2;
+    max-width: 96vw;
+}
+.edit-bar button, .edit-bar select {
+    font: inherit;
+    padding: 3px 8px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    background: #fafafa;
+    color: #222;
+    cursor: pointer;
+}
+.edit-bar .sep { flex: 0 0 8px; }
+.edit-bar .save { font-weight: bold; }
+.edit-bar.dirty .save { background: #2471a3; color: #fff; border-color: #2471a3; }
+.edit-bar .status { color: #666; min-width: 6em; }
+.edit-preview {
+    position: absolute;
+    z-index: 25;
+    background: #fffef4;
+    border: 1px solid #e0d9a8;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 18px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+html.dark .edit-bar { background: #2a2a2a; border-color: #555; }
+html.dark .edit-bar button, html.dark .edit-bar select { background: #333; color: #ddd; border-color: #555; }
+html.dark .edit-preview { background: #2a2818; border-color: #5a5230; }
+.edit-bar .linkbox { display: inline-flex; gap: 4px; }
+.edit-bar .linkbox[hidden] { display: none; }
+.edit-bar .linkbox input { font: inherit; width: 22em; padding: 3px 6px; border: 1px solid #2471a3; border-radius: 4px; }
+html.dark .edit-bar .linkbox input { background: #1e1e1e; color: #e0e0e0; }

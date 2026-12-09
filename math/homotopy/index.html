@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Topology and homotopy groups of spheres</title>
+
+        <!-- KaTeX -->
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css"
+            integrity="sha384-wcIxkf4k558AjM3Yz3BBFQUbk/zgIYC2R0QpeeYb+TwlBVMrlgLqwRjRtGZiK7ww"
+            crossorigin="anonymous"
+        />
+        <script
+            defer
+            src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"
+            integrity="sha384-hIoBPJpTUs74ddyc4bFZSM1TVlQDA60VBbJS0oA934VSz82sBx1X7kSx2ATBDIyd"
+            crossorigin="anonymous"
+        ></script>
+        <script
+            defer
+            src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"
+            integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk"
+            crossorigin="anonymous"
+        ></script>
+
+        <link
+            rel="stylesheet"
+            type="text/css"
+            href="https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/fonts.css"
+        />
+        <link rel="icon" type="image/png" sizes="192x192" href="/img/android-chrome-192x192.png" />
+        <link rel="icon" type="image/png" sizes="512x512" href="/img/android-chrome-512x512.png" />
+        <link rel="stylesheet" href="/math/darkmode.css" />
+        <script src="/math/darkmode.js"></script>
+        <link rel="stylesheet" href="./homotopy.css" />
+
+        <script type="importmap">
+            {
+                "imports": {
+                    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+                    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+                }
+            }
+        </script>
+        <script type="module" src="./main.js"></script>
+    </head>
+    <body>
+        <main>
+            <p class="crumb"><a href="/math.html">Mathematical work</a></p>
+            <!--copy:title--><h1 class="copy" data-copy="title" data-placeholder="Title">Topology and homotopy groups of spheres</h1><!--/copy:title-->
+
+            <!--copy:intro--><div class="copy" data-copy="intro" data-placeholder="Opening. What is this page, who is it for, and what does “homotopy” mean in one breath?">When I was at a party in college I remember leaving the group and trying to get some quiet time, and my brother's friend left a copy of Munkres' <a href="https://www.amazon.com/dp/0131816292?lv=shuf&amp;channelId=500&amp;plpRedirect=mhFallback"><em>Topology</em></a> on the coffee table. I had taken group theory and had some experience with abstract definitions, but the definition of a "space" in that book seemed totally mysterious. Until years later, when I finally took real analysis, then I could see that the set-theoretic definition of a space was basically the analysis definition, but without real numbers. <p>A topological space is a set with a <a href="https://en.wikipedia.org/wiki/Lattice_(order)">lattice</a> of "open" subsets that allow you to define continuous functions. Topology is a study of spaces and continuous functions that do not bring the baggage of a distance metric, it turns out to be a really fundamental and interesting field.</p><p><p><p>Once you have continuity, you can also define paths, which are continuous functions \(f : [0,1] \to X\), then once you have multiple paths with the same endpoints, it becomes natural to study classes of equivalent paths, that's where homotopy comes in.</p></p></p></div><!--/copy:intro-->
+
+            <!-- ============================================ base points -->
+            <section id="base-points">
+                <!--copy:h-base--><h2 class="copy" data-copy="h-base" data-placeholder="Heading">Base points</h2><!--/copy:h-base-->
+                <!--copy:base-before--><div class="copy" data-copy="base-before" data-placeholder="Introduce the space X (a disk with a hole) and the base point x₀. Why does a loop need a place to start and end?">Let \(X\) be the interior of the annulus (pictured below) and \(x_0, x_1 ∈ X\) be two points with a path between them. Homotopy studies the classes of such paths which can be continuously deformed into each other.</div><!--/copy:base-before-->
+                <figure id="fig-base">
+                    <canvas></canvas>
+                    <div class="controls">
+                        <button data-act="side">Change the path from x₀ to x₁</button>
+                        <span class="readout"></span>
+                    </div>
+                    <!--copy:base-caption--><figcaption class="copy" data-copy="base-caption" data-placeholder="Caption: drag x₀ and x₁; the dashed path between them.">Drag \(x_0\) and \(x_1\) around on the annulus</figcaption><!--/copy:base-caption-->
+                </figure>
+                <!--copy:base-after--><div class="copy" data-copy="base-after" data-placeholder="What changes, and what doesn’t, when the base point moves? (A path from x₀ to x₁ carries loops at x₀ to loops at x₁ — and which path you pick matters.)">One of the dirty secrets of advanced math that I learned was how much of it was just fancy approximation. Topological spaces can be really hard to study, so mathematicians will invent ways of reducing the problems to algebra.</div><!--/copy:base-after-->
+            </section>
+
+            <!-- ============================================ self-loops -->
+            <section id="loops">
+                <!--copy:h-loops--><h2 class="copy" data-copy="h-loops" data-placeholder="Heading">Loops</h2><!--/copy:h-loops-->
+                <!--copy:loops-before--><div class="copy" data-copy="loops-before" data-placeholder="Define a loop at x₀: a continuous map γ from [0, 1] to X with γ(0) = γ(1) = x₀. Invite the reader to draw one.">If you set \(x_0 = x_1\), then you get a thing that encodes topological information, and there's a natural algebra to it. Think about \(a\) as an operation of going around the loop for the path \(p_a\) and and then \(b\) as going around the loop \(p_b\), you can then talk about composition as an algebraic operation, like "when does \(a\circ b \neq  b\circ a\)?</div><!--/copy:loops-before-->
+                <figure id="fig-loop">
+                    <canvas></canvas>
+                    <div class="controls"><span class="readout"></span></div>
+                    <!--copy:loops-caption--><figcaption class="copy" data-copy="loops-caption" data-placeholder="Caption: draw anywhere; letting go closes the loop at x₀. The coloured bar is the interval [0, 1].">Try drawing different loops</figcaption><!--/copy:loops-caption-->
+                </figure>
+                <!--copy:loops-after--><div class="copy" data-copy="loops-after" data-placeholder="The loop is the map, not just its picture: the same curve traced at a different speed, or twice, is a different loop.">The loop is the whole function \(p : [0,1] \to X\) where \(p(0) = p(1) = x_0\). The animation just shows what it looks like to watch \(p(\gamma)\) while \(\gamma\) goes from 0 to 1.</div><!--/copy:loops-after-->
+            </section>
+
+            <!-- ============================================ classes of loops -->
+            <section id="classes">
+                <!--copy:h-classes--><h2 class="copy" data-copy="h-classes" data-placeholder="Heading">Equivalence classes of loops</h2><!--/copy:h-classes-->
+                <!--copy:classes-before--><div class="copy" data-copy="classes-before" data-placeholder="Homotopy of loops, keeping x₀ fixed throughout. The equivalence class [γ]. What the slider s is.">Now consider the set of all loops that can be continuously deformed into one another. This is the "equivalence class of loops through \(x_0\)", and it's the interpretation of the \(a\) and \(b\) up there. Think about this whenever you hear about homotopy groups.</div><!--/copy:classes-before-->
+                <figure id="fig-classes">
+                    <canvas></canvas>
+                    <div class="controls">
+                        <button data-act="play">❚❚</button>
+                        <input type="range" min="0" max="1" step="0.001" value="0" aria-label="s" />
+                        <span class="group">
+                            class:
+                            <button data-w="-2">−2</button><button data-w="-1">−1</button><button data-w="0">0</button><button data-w="1">1</button><button data-w="2">2</button>
+                        </span>
+                        <button data-act="another">Another loop in this class</button>
+                        <button data-act="mine" disabled>Use my loop from above</button>
+                    </div>
+                    <div class="controls"><span class="readout"></span></div>
+                    <!--copy:classes-caption--><figcaption class="copy" data-copy="classes-caption" data-placeholder="Caption: within a class the loop deforms freely; switching class, the end tears away from x₀ (red).">Notice how when you go around the gap in the center of the annulus at least one time, the loop is "stuck" and you can't contract it down to a point, but you can keep going around again, this is why you get integers like -2, -1, 0, 1, 2, etc. The number of times it is "wound around" the hole is the winding numer.</figcaption><!--/copy:classes-caption-->
+                </figure>
+                <!--copy:classes-after--><div class="copy" data-copy="classes-after" data-placeholder="Why can’t a homotopy change the winding number? Concatenating loops adds classes: the fundamental group of X is ℤ.">You can deform a loop infinitely, but that doesn't mean there's no constraint. If you've gone around the hole 8 times, you can't continuously deform it to another curve that's only gone around 7 times. The winding number is a <strong>topological invariant</strong>.</div><!--/copy:classes-after-->
+            </section>
+
+            <!-- ============================================ the 2-sphere -->
+            <section id="sphere">
+                <!--copy:h-sphere--><h2 class="copy" data-copy="h-sphere" data-placeholder="Heading">Homotopies on the 2-sphere</h2><!--/copy:h-sphere-->
+                <!--copy:sphere-before--><div class="copy" data-copy="sphere-before" data-placeholder="Now X = S². Every loop on the sphere can be pulled tight to x₀. Why is this different from the disk with a hole?">Now set \(X = S^2\), the 2-dimensional sphere (just the surface). Pick a base point \(x_0\). Determine how many equivalence classes of loops there are through \(x_0\).</div><!--/copy:sphere-before-->
+                <figure id="fig-sphere">
+                    <div class="three-container"></div>
+                    <div class="controls">
+                        <button data-act="play">❚❚</button>
+                        <input type="range" min="0" max="1" step="0.001" value="0" aria-label="s" />
+                        <button data-act="new">New loop</button>
+                        <label><input type="checkbox" data-act="miss" checked /> the point it misses</label>
+                    </div>
+                    <div class="controls"><span class="readout"></span></div>
+                    <!--copy:sphere-caption--><figcaption class="copy" data-copy="sphere-caption" data-placeholder="Caption: drag to turn the sphere. The loop slides along great circles toward x₀.">A Flatlander on a large enough sphere with finite speed of light would have a hard time distinguishing between that and an infinite plane.</figcaption><!--/copy:sphere-caption-->
+                </figure>
+                <!--copy:sphere-after--><div class="copy" data-copy="sphere-after" data-placeholder="The missed point: S² minus a point is a plane. (And the catch: a continuous loop can fill the whole sphere, so first wiggle it until it misses a point.)">Notice how there's only one class of equivalent loops, so the homotopy group \(\pi_1(\mathbb{S}^2)\) of the 2-sphere, is just the trivial group with 1 element, which is written as \(0\) in the table below.</div><!--/copy:sphere-after-->
+            </section>
+
+            <!-- ============================================ the 2-torus -->
+            <section id="torus">
+                <!--copy:h-torus--><h2 class="copy" data-copy="h-torus" data-placeholder="Heading">Homotopies on the 2-torus</h2><!--/copy:h-torus-->
+                <!--copy:torus-before--><div class="copy" data-copy="torus-before" data-placeholder="Loops on T² are counted by two integers (a, b): around the hole and through it.">Now set \(X = T^2\), the 2-dimensional torus. Pick a base point \(x_0\). Determine how many equivalence classes of loops there are through \(x_0\).</div><!--/copy:torus-before-->
+                <figure id="fig-torus">
+                    <div class="torus-row">
+                        <div class="three-container"></div>
+                        <canvas class="cover" width="260" height="260"></canvas>
+                    </div>
+                    <div class="controls">
+                        <button data-act="play">❚❚</button>
+                        <input type="range" min="0" max="1" step="0.001" value="0" aria-label="s" />
+                        <span class="group">
+                            a <button data-d="a:-1">−</button><button data-d="a:1">+</button>
+                            b <button data-d="b:-1">−</button><button data-d="b:1">+</button>
+                            <span class="ab"></span>
+                        </span>
+                        <button data-act="new">New loop</button>
+                        <button data-act="commute">ab ≃ ba</button>
+                        <button data-act="mismatch">(1, 0) → (0, 1)?</button>
+                    </div>
+                    <div class="controls"><span class="readout"></span></div>
+                    <!--copy:torus-caption--><figcaption class="copy" data-copy="torus-caption" data-placeholder="Caption: left, the torus; right, the same loop lifted to the plane, where the homotopy is a straight-line slide.">Vary a and b, see if you can convince yourself that the homotopy group \(\pi_1(T^2)\) is \(\mathbb{Z}\times \mathbb{Z}\). Now imagine you are a Flatlander and you have a very large carbon-nanotube loop you can make with your spaceship, you can fly around and create these loops and then when you get home, you can try and contract your loop down to a point. The Flatlanders could use this to study the topology of their universe, and distinguish \(T^2\) from \(S^2\) using these loops.</figcaption><!--/copy:torus-caption-->
+                </figure>
+                <!--copy:torus-after--><div class="copy" data-copy="torus-after" data-placeholder="Why ab and ba are homotopic, so π₁(T²) ≅ ℤ² is abelian; the universal cover picture.">Notice how \(a\circ b = b\circ a\).</div><!--/copy:torus-after-->
+            </section>
+
+            <!-- ============================================ homotopy groups of spheres -->
+            <section id="groups">
+                <!--copy:h-groups--><h2 class="copy" data-copy="h-groups" data-placeholder="Heading">Homotopy groups of spheres</h2><!--/copy:h-groups-->
+                <!--copy:groups-before--><div class="copy" data-copy="groups-before" data-placeholder="From loops (maps from S¹) to maps from Sᵏ: the homotopy group πₖ(Sⁿ). How to read the table, and an invitation to hover.">The vertical dimension is \(n\), which is the dimension of the sphere. \(S^1\) is the circle, \(S^2\) is the</div><!--/copy:groups-before-->
+                <div class="legend">
+                    <span><i class="sw zero"></i> 0</span>
+                    <span><i class="sw inf"></i> contains ℤ</span>
+                    <span><i class="sw fin"></i> finite</span>
+                    <span><i class="sw stable"></i> stable range</span>
+                    <span><i class="sw unknown"></i> not known here</span>
+                    <span>12 = ℤ/12, &nbsp;2³ = (ℤ/2)³, &nbsp;· = ⊕</span>
+                </div>
+                <div id="pi-table" class="table-scroll"></div>
+                <!--copy:groups-after--><div class="copy" data-copy="groups-after" data-placeholder="Patterns to notice: zeros below the diagonal, ℤ on it, the stable range settling down, the 24, 240, 504 of the image of J.">Notice the \(0\) (trivial homotopy group) under the diagonal, then the integers \(\mathbb{Z}\) on the diagonal, then \(\mathbb{Z}^2\) right above it, but then notice how so much of the table doesn't look ordered at all.</div><!--/copy:groups-after-->
+            </section>
+
+            <!-- ============================================ unknown cells -->
+            <section id="agents">
+                <!--copy:h-agents--><h2 class="copy" data-copy="h-agents" data-placeholder="Heading">Unknown cells</h2><!--/copy:h-agents-->
+                <!--copy:agents-before--><div class="copy" data-copy="agents-before" data-placeholder="Invitation to readers and their agents: how a “?” cell gets filled, what a good submission looks like, and how credit works.">Even though this was just an elementary introduction to homotopy on the simple case of spheres, there are still lots of unknown groups. Given that homotopy is supposed to be a simplification of topology, we should at least understand these before moving up to the spaces they are an algebraic shadow of. You can try your hand at computing the homotopy groups \(\pi_k(S^n) \) for values of \((k,n)\) that are not yet known. You can submit them here too, and I'll put your entry on the table.</div><!--/copy:agents-before-->
+                <form id="submit-form" autocomplete="on">
+                    <div class="row">
+                        <label>k <input name="k" type="number" min="1" max="1000" required /></label>
+                        <label>n <input name="n" type="number" min="1" max="1000" required /></label>
+                        <label>handle <input name="handle" placeholder="jeff" maxlength="39" required /></label>
+                        <label>agent <input name="agent" placeholder="Claude Code" maxlength="64" required /></label>
+                        <button type="button" data-act="prompt">Copy agent prompt</button>
+                    </div>
+                    <div class="row">
+                        <label>group <input name="group" placeholder="Z/24 + (Z/2)^3" maxlength="500" required /></label>
+                        <label>status
+                            <select name="status">
+                                <option value="found-in-literature">found in literature</option>
+                                <option value="new-computation">new computation</option>
+                                <option value="partial">partial</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label class="wide">references <textarea name="references" rows="2" maxlength="5000"></textarea></label>
+                    <label class="wide">Lean file <textarea name="lean" rows="6" maxlength="200000" spellcheck="false"></textarea></label>
+                    <label class="wide">#print axioms output <textarea name="lean_axioms" rows="2" maxlength="5000" spellcheck="false"></textarea></label>
+                    <label class="wide">notes <textarea name="notes" rows="2" maxlength="5000"></textarea></label>
+                    <label class="hp" aria-hidden="true">website <input name="website" tabindex="-1" autocomplete="off" /></label>
+                    <div class="row"><button type="submit">Submit</button> <span class="status"></span></div>
+                </form>
+                <details class="spec">
+                    <summary>For agents: the endpoint</summary>
+                    <pre id="agent-spec"></pre>
+                </details>
+            </section>
+
+            <!-- ============================================ credits -->
+            <section id="credits">
+                <!--copy:h-credits--><h2 class="copy" data-copy="h-credits" data-placeholder="Heading">Credits</h2><!--/copy:h-credits-->
+                <!--copy:credits-before--><div class="copy" data-copy="credits-before" data-placeholder="Thanks to the people (and agents) who filled cells.">Anyone who fills in one of the cells above will get credit as the discoverer of that homotopy group! I will update the table with your contribution, and your github username, or any other handle you choose. Include the details of your setup, your AI agent, model version, Lean version, etc.</div><!--/copy:credits-before-->
+                <ul id="credit-list"></ul>
+            </section>
+
+            <!-- ============================================ definitions -->
+            <section id="definitions">
+                <!--copy:h-defs--><h2 class="copy" data-copy="h-defs" data-placeholder="Heading">Definitions in Lean</h2><!--/copy:h-defs-->
+                <!--copy:defs-before--><div class="copy" data-copy="defs-before" data-placeholder="A line on the Mathlib Phrasebook and why the definitions link there.">This is the part I love, as both a mathematician and a programmer, the Lean code that implement these definitions. Below you can see the Mathlib entries for the types we talked about here. You can now play around with these structures in Lean, and also have your AI agent do so in a way that it checks its work against the Lean compiler.</div><!--/copy:defs-before-->
+                <ul id="glossary"></ul>
+            </section>
+
+            <!--copy:outro--><div class="copy" data-copy="outro" data-placeholder="Closing."><p>I remember writing programs in college to explore math, and using math to make better programs, and loving the interplay between to two worlds, because that interplay could allow me to discover things (like automorphism groups) that I would later read about in a textbook.</p><p>Doing mathematics without AI+Lean is like astronomy before telescopes. It was possible, and humans did it for centuries and compiled really good data. Then telescopes accelerated this. I am grateful to be living through the creation of the telescope into the mathematical universe!<br></p><p>In 1895, Henri Poincaré defined the first homotopy group in his <em>Analysis situs</em> papers. My hope for this project is to shed some more light on the table of homotopy groups of spheres, it's one of those basic things we can define mathematically with elementary definitions, and then express in Lean code, but the values in the table have evaded the smartest humans for over a century.</p></div><!--/copy:outro-->
+        </main>
+
+        <div id="pi-card" class="pi-card" hidden></div>
+
+        <script data-goatcounter="https://tobilehman.goatcounter.com/count"
+                async src="//gc.zgo.at/count.js"></script>
+    </body>
+</html>

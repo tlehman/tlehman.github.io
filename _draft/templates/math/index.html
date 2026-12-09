@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>__TITLE__</title>
+
+        <!-- KaTeX -->
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css"
+            integrity="sha384-wcIxkf4k558AjM3Yz3BBFQUbk/zgIYC2R0QpeeYb+TwlBVMrlgLqwRjRtGZiK7ww"
+            crossorigin="anonymous"
+        />
+        <script
+            defer
+            src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"
+            integrity="sha384-hIoBPJpTUs74ddyc4bFZSM1TVlQDA60VBbJS0oA934VSz82sBx1X7kSx2ATBDIyd"
+            crossorigin="anonymous"
+        ></script>
+        <script
+            defer
+            src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"
+            integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk"
+            crossorigin="anonymous"
+        ></script>
+
+        <link
+            rel="stylesheet"
+            type="text/css"
+            href="https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/fonts.css"
+        />
+        <link rel="icon" type="image/png" sizes="192x192" href="/img/android-chrome-192x192.png" />
+        <link rel="icon" type="image/png" sizes="512x512" href="/img/android-chrome-512x512.png" />
+        <link rel="stylesheet" href="/math/darkmode.css" />
+        <script src="/math/darkmode.js"></script>
+        <link rel="stylesheet" href="./page.css" />
+
+        <script type="importmap">
+            {
+                "imports": {
+                    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+                    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+                }
+            }
+        </script>
+        <script type="module" src="./main.js"></script>
+    </head>
+    <body>
+        <main>
+            <p class="crumb"><a href="/math.html">Mathematical work</a></p>
+            <!--copy:title--><h1 class="copy" data-copy="title" data-placeholder="Title">__TITLE__</h1><!--/copy:title-->
+
+            <!--copy:intro--><div class="copy" data-copy="intro" data-placeholder="Opening: what is this page, and who is it for?"></div><!--/copy:intro-->
+
+            <!-- SECTIONS: one <section> per artifact; see .claude/skills/draft/SKILL.md -->
+
+            <!--copy:outro--><div class="copy" data-copy="outro" data-placeholder="Closing."></div><!--/copy:outro-->
+        </main>
+
+        <script data-goatcounter="https://tobilehman.goatcounter.com/count"
+                async src="//gc.zgo.at/count.js"></script>
+    </body>
+</html>

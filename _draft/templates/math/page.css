@@ -1,0 +1,81 @@
+/* Page styles: body type as on math.html, copy placeholders, figures. */
+
+body {
+    font-family: "Computer Modern Serif", serif;
+    font-size: 20px;
+    line-height: 1.6em;
+}
+
+main {
+    max-width: 44em;
+    margin: 0 auto;
+    padding: 0 1em 6em;
+}
+
+.crumb { font-size: 16px; margin-bottom: 0; }
+
+/* ------------------------------------------------ copy blocks */
+
+.copy.blank::before,
+.copy:empty::before {
+    content: "[" attr(data-placeholder) "]";
+    color: #9a9a9a;
+    font-style: italic;
+}
+div.copy.blank, div.copy:empty { margin: 0.8em 0; }
+html.dark .copy.blank::before { color: #777; }
+
+a.def { text-decoration: underline dotted; text-underline-offset: 3px; }
+
+/* ------------------------------------------------ figures */
+
+figure { margin: 1.5em 0; }
+figure canvas {
+    display: block;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #fff;
+    touch-action: none;
+    cursor: crosshair;
+}
+.three-container {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #fff;
+    flex: 1 1 0;
+    min-width: 0;
+}
+.three-container canvas { display: block; border: 0; cursor: grab; }
+.torus-row { display: flex; gap: 10px; align-items: flex-start; }
+.torus-row canvas.cover { width: 220px; height: 220px; flex: 0 0 auto; cursor: default; }
+@media (max-width: 700px) {
+    .torus-row { flex-direction: column; }
+}
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    align-items: center;
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 1.4;
+}
+.controls input[type=range] { flex: 1 1 160px; }
+.controls button, #submit-form button, .pi-card button {
+    font: inherit;
+    font-size: 14px;
+    padding: 2px 10px;
+    border: 1px solid #999;
+    border-radius: 4px;
+    background: #fff;
+    color: #222;
+    cursor: pointer;
+}
+.controls .group button { padding: 2px 7px; margin-left: 2px; }
+button:disabled { opacity: 0.45; cursor: default; }
+.readout { color: #555; font-variant-numeric: tabular-nums; }
+figcaption { font-size: 16px; color: #555; margin-top: 4px; }
+html.dark .controls button, html.dark #submit-form button, html.dark .pi-card button {
+    background: #2a2a2a; color: #ddd; border-color: #555;
+}
