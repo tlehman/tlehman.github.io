@@ -1,7 +1,7 @@
-// The table's data on the page: rules.js for the general cases, then the
+// The table's data on the page: rules-2026-12-09.js for the general cases, then the
 // sparse panes in ./table/ (written by build-table.mjs), fetched on demand.
 
-import { paneKey, ruleCell } from './rules.js';
+import { paneKey, ruleCell } from './rules-2026-12-09.js';
 
 const base = new URL('./table/', import.meta.url);
 let index = null;

@@ -1,5 +1,5 @@
 // Facts about pi_k(S^n) that hold in every row and column, shared by the page
-// (store.js) and the generator (build-table.mjs). Because these fill in most
+// (store-2026-12-09.js) and the generator (build-table.mjs). Because these fill in most
 // of the infinite table, the stored panes in ./table/ only hold the rest.
 
 // The table is stored and loaded in square panes of PANE x PANE cells.

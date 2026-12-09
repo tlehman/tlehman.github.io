@@ -1,7 +1,7 @@
-import { DEFS, autoLink, renderGlossary } from './defs.js';
-import { wireForm, renderSpec, renderCredits, agentPrompt } from './groups.js';
-import { renderGrid } from './grid.js';
-import { basePointFigure, loopFigure, classFigure } from './figures2d.js';
+import { DEFS, autoLink, renderGlossary } from './defs-2026-12-09.js';
+import { wireForm, renderSpec, renderCredits, agentPrompt } from './groups-2026-12-09.js';
+import { renderGrid } from './grid-2026-12-09.js';
+import { basePointFigure, loopFigure, classFigure } from './figures2d-2026-12-09.js';
 
 // ?edit on localhost turns the copy blocks into an editor (_draft/draft.py).
 const EDIT = new URLSearchParams(location.search).has('edit')
@@ -27,7 +27,7 @@ loopFigure($('#fig-loop'));
 classFigure($('#fig-classes'));
 
 // three.js comes from a CDN; keep the rest of the page alive if it can't load
-import('./figures3d.js').then(({ sphereFigure, torusFigure }) => {
+import('./figures3d-2026-12-09.js').then(({ sphereFigure, torusFigure }) => {
     sphereFigure($('#fig-sphere'));
     torusFigure($('#fig-torus'));
 }).catch((err) => {

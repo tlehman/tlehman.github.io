@@ -2,7 +2,7 @@
  "generator": "math/homotopy/build-table.mjs",
  "sources": [
   "Toda (1962), via Wikipedia, Homotopy groups of spheres § Table of homotopy groups",
-  "credits.js"
+  "credits-2026-12-09.js"
  ],
  "paneSize": 16,
  "panes": [

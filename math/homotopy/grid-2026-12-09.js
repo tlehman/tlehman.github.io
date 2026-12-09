@@ -3,10 +3,10 @@
 // are mounted, far ones dropped; a pane's stored cells (./table/) are fetched
 // the first time it comes near, and it fades in when they arrive.
 
-import { PANE } from './rules.js';
-import { loadIndex, lookup, onPane, paneFailed } from './store.js';
-import { cellText, describe, miniKind, parse, piName, sup, toTeX, agentPrompt } from './groups.js';
-import { renderMini } from './minis.js';
+import { PANE } from './rules-2026-12-09.js';
+import { loadIndex, lookup, onPane, paneFailed } from './store-2026-12-09.js';
+import { cellText, describe, miniKind, parse, piName, sup, toTeX, agentPrompt } from './groups-2026-12-09.js';
+import { renderMini } from './minis-2026-12-09.js';
 
 const CW = 64;            // cell width, px
 const CH = 22;            // cell height, px

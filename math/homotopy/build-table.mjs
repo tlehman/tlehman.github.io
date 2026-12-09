@@ -2,22 +2,22 @@
 //
 //   node math/homotopy/build-table.mjs
 //
-// Run it after changing toda.js or credits.js. It writes
+// Run it after changing toda.js or credits-2026-12-09.js. It writes
 //   table/index.json   pane size, the list of panes that exist, and the
 //                      stable stems pi_j^s (valid for n >= j + 2)
 //   table/<p>,<q>.json one file per 16x16 pane that holds any stored cell:
 //                      pane p covers k in [16p+1, 16p+16], q likewise for n
 // A cell is stored only when nothing else gives it: not by ruleCell()
-// (rules.js), not by pi_k(S^2) = pi_k(S^3), not by the stable stem. Every
+// (rules-2026-12-09.js), not by pi_k(S^2) = pi_k(S^3), not by the stable stem. Every
 // stored value comes from toda.js (Toda 1962, as reproduced on Wikipedia) or
-// credits.js (checked submissions). Panes not listed in index.json are not
+// credits-2026-12-09.js (checked submissions). Panes not listed in index.json are not
 // fetched: their cells are rules, stable stems, or unknown.
 
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { TODA } from './toda.js';
-import { CREDITS } from './credits.js';
-import { PANE, paneKey, ruleCell } from './rules.js';
+import { CREDITS } from './credits-2026-12-09.js';
+import { PANE, paneKey, ruleCell } from './rules-2026-12-09.js';
 
 const outDir = fileURLToPath(new URL('./table/', import.meta.url));
 const problems = [];
@@ -78,7 +78,7 @@ for (const p of paneNames) {
 }
 writeFileSync(`${outDir}index.json`, `${JSON.stringify({
     generator: 'math/homotopy/build-table.mjs',
-    sources: ['Toda (1962), via Wikipedia, Homotopy groups of spheres § Table of homotopy groups', 'credits.js'],
+    sources: ['Toda (1962), via Wikipedia, Homotopy groups of spheres § Table of homotopy groups', 'credits-2026-12-09.js'],
     paneSize: PANE,
     panes: paneNames,
     stems,

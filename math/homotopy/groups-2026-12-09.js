@@ -2,10 +2,10 @@
 // generated (AI-written) descriptions for each cell, the agent prompt for
 // cells this table doesn't know, and the submission form.
 
-import { lookup, stableStem, maxStem } from './store.js';
-import { CREDITS } from './credits.js';
-import { defLink } from './defs.js';
-import { renderMini } from './minis.js';
+import { lookup, stableStem, maxStem } from './store-2026-12-09.js';
+import { CREDITS } from './credits-2026-12-09.js';
+import { defLink } from './defs-2026-12-09.js';
+import { renderMini } from './minis-2026-12-09.js';
 
 export const CONFIG = {
     // Function URL printed by `sam deploy` (see ./lambda/README.md).
@@ -16,9 +16,9 @@ export const CONFIG = {
 };
 
 // ---------------------------------------------------------------- lookup
-// lookup(k, n) and the stable stems come from store.js (rules.js + ./table/).
+// lookup(k, n) and the stable stems come from store-2026-12-09.js (rules-2026-12-09.js + ./table/).
 
-export { lookup, stableStem } from './store.js';
+export { lookup, stableStem } from './store-2026-12-09.js';
 
 // ---------------------------------------------------------------- notation
 
