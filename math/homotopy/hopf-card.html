@@ -1,0 +1,80 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/fonts.css" />
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+</script>
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #fff; }
+  body { font-family: "Computer Modern Serif", serif; color: #111; position: relative; }
+  #gl { position: absolute; right: 0; top: 0; width: 700px; height: 630px; }
+  .text { position: absolute; left: 70px; top: 0; height: 630px; width: 520px;
+          display: flex; flex-direction: column; justify-content: center; }
+  #eq { font-size: 64px; margin-bottom: 28px; }
+  .sub { font-size: 30px; line-height: 1.35; color: #333; }
+  .site { position: absolute; left: 70px; bottom: 40px; font-size: 22px; color: #777; }
+</style>
+</head>
+<body>
+<div class="text">
+  <div id="eq"></div>
+  <div class="sub">The Hopf fibration<br/>\(S^1 \to S^3 \to S^2\)<br/>every pair of fibers links once.</div>
+</div>
+<div class="site">tobilehman.com/math/homotopy</div>
+<canvas id="gl"></canvas>
+<script type="module">
+import * as THREE from 'three';
+katex.render('\\pi_3(S^2) \\cong \\mathbb{Z}', document.getElementById('eq'));
+const sub = document.querySelector('.sub');
+sub.innerHTML = sub.innerHTML.replace(/\\\((.*?)\\\)/g, (_, t) => katex.renderToString(t));
+
+const W = 700, H = 630;
+const canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(2);
+renderer.setSize(W, H);
+renderer.setClearColor(0xffffff);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 100);
+camera.position.set(0, -6, 3.5);
+camera.lookAt(0, 0, 0);
+scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+const light = new THREE.DirectionalLight(0xffffff, 1.6);
+light.position.set(3, -4, 6);
+scene.add(light);
+const group = new THREE.Group();
+[0.35, 0.8, 1.25].forEach((theta, li) => {
+  const count = 9;
+  for (let j = 0; j < count; j++) {
+    const phi = (j / count) * 2 * Math.PI;
+    const pts = [];
+    for (let k = 0; k <= 240; k++) {
+      const psi = (k / 240) * 2 * Math.PI;
+      const a = Math.cos(theta / 2), b = Math.sin(theta / 2);
+      const x1 = a * Math.cos(psi), y1 = a * Math.sin(psi);
+      const x2 = b * Math.cos(psi + phi), y2 = b * Math.sin(psi + phi);
+      const d = 1 - y2 + 1e-3;
+      pts.push(new THREE.Vector3(x1 / d, y1 / d, x2 / d));
+    }
+    const curve = new THREE.CatmullRomCurve3(pts, true);
+    const geo = new THREE.TubeGeometry(curve, 400, 0.035, 10, true);
+    const col = new THREE.Color().setHSL(j / count, 0.65, 0.35 + 0.12 * li);
+    group.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: col, roughness: 0.5 })));
+  }
+});
+group.scale.setScalar(1.0);
+group.rotation.z = 0.6;
+scene.add(group);
+// center the bounding box in view
+const box = new THREE.Box3().setFromObject(group);
+const c = box.getCenter(new THREE.Vector3());
+group.position.sub(c);
+renderer.render(scene, camera);
+document.fonts.ready.then(() => document.body.dataset.ready = '1');
+</script>
+</body>
+</html>
