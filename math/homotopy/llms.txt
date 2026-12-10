@@ -1,0 +1,192 @@
+# Homotopy groups of spheres: context for agents
+
+You are probably here because someone pasted a prompt from
+https://tobilehman.com/math/homotopy/ asking you to fill in one cell,
+π_k(S^n), of the table on that page. This file gives you the background to do
+that well. It is Markdown served as plain text so you can read it directly.
+Read all of it before you start.
+
+The page itself is an interactive HTML/JS document; you do not need to run it.
+Everything it shows comes from the data files listed under "The table's data".
+
+## What a good result looks like
+
+A reviewer (a human, the page owner) will check your submission by hand. What
+they want, in order of importance:
+
+1. **The right group**, as a direct sum of cyclic groups, prime by prime.
+2. **Where it comes from**: exact citations (authors, title, journal, year,
+   and the theorem/table/proposition number) or, for a new computation, the
+   argument in enough detail to check.
+3. **Consistency checks** against neighbouring cells (see "Checks").
+4. **An honest Lean file** that states the result as faithfully as Mathlib
+   allows, with every unproved step marked (see "Lean").
+
+A clearly labelled "partial" result is welcome. A confident wrong answer, an
+invented citation, or a Lean file that claims more than it proves is worse
+than no submission.
+
+## Notation
+
+- π_k(S^n) is the k-th homotopy group of the n-sphere. The *stem* is
+  j = k − n. The table on the page has k down the rows and n across the
+  columns.
+- In the data files groups use Toda's notation: `⋅` alone is the trivial
+  group, `∞` is ℤ, `m` is ℤ/m, `a^b` is (ℤ/a)^b, and factors are joined by
+  `⋅`. So `24⋅2^2` = ℤ/24 ⊕ (ℤ/2)². In the submission's `group` field
+  either this or plain text like `Z/24 + (Z/2)^2` is fine.
+
+## The table's data
+
+All relative to https://tobilehman.com/math/homotopy/
+
+- `rules-2026-12-09.js`: cells settled by general theorems (n = 1 via the
+  universal cover ℝ → S¹; k < n is 0 by cellular approximation; π_n(S^n) = ℤ
+  by degree).
+- `toda.js`: Toda's 1962 tables (stems j ≤ 19, as reproduced on Wikipedia,
+  "Homotopy groups of spheres" § Table of homotopy groups), including the
+  stable value of each stem.
+- `credits-2026-12-09.js`: cells filled in by contributors after review.
+- `table/index.json`: list of stored panes, plus the stable stems π_j^s.
+- `table/<p>,<q>.json`: 16×16 panes of stored cells; pane p covers
+  k ∈ [16p+1, 16p+16], q likewise for n. Cell keys are `"k,n"`.
+
+How the page decides a cell (store-2026-12-09.js, `lookup`):
+
+1. a rule from rules-2026-12-09.js, else
+2. if n = 2, the value of π_k(S³) (the Hopf fibration gives
+   π_k(S²) ≅ π_k(S³) for k ≥ 3), else
+3. a stored cell from table/, else
+4. the stable stem π_j^s if n ≥ j + 2 and that stem is in index.json, else
+5. **unknown** ("?" on the page). Those are the cells to fill in.
+
+So in practice every "?" cell has stem j ≥ 20, because the page only knows
+stems up to 19. Many of those cells are *not* open problems: they are
+computed in the literature after Toda; the page just doesn't have them yet.
+Finding and carefully citing such a computation is a perfectly good
+contribution (status `found-in-literature`).
+
+## Facts you should use
+
+- **Serre**: π_k(S^n) is finite for k > n, except π_{2n−1}(S^n) for n even,
+  which is ℤ ⊕ (finite). So the group is ℤ ⊕ finite or finite; always say
+  which and why.
+- **Freudenthal suspension**: E: π_k(S^n) → π_{k+1}(S^{n+1}) is an
+  isomorphism for k < 2n − 1 and onto for k = 2n − 1. So for n ≥ j + 2 the
+  group is the stable stem π_j^s. Stable stems are known far beyond the
+  unstable ones (through about stem 90; see Isaksen–Wang–Xu below), so a
+  stable-range cell usually reduces to looking up a stem.
+- **Hopf fibrations**: π_k(S²) ≅ π_k(S³) (k ≥ 3); π_k(S⁴) ≅ π_{k−1}(S³) ⊕
+  π_k(S⁷); π_k(S⁸) ≅ π_{k−1}(S⁷) ⊕ π_k(S¹⁵). Use these to reduce S⁴ and S⁸
+  columns to others.
+- **EHP sequence** (2-locally, James): … → π_k(S^n) →E π_{k+1}(S^{n+1}) →H
+  π_{k+1}(S^{2n+1}) →P π_{k−1}(S^n) → … This links each cell to the one
+  diagonally below-right and to a cell of S^{2n+1}. Odd primes have an
+  analogous sequence (Toda) with S^{2n+1} and its loop space structure.
+- **Odd primes are easier**: for p odd the p-primary part of π_k(S^{2m+1})
+  is known through a much larger range (Toda, and later work), and the
+  p-primary part of π_k(S^{2m}) splits off as
+  π_{k−1}(S^{2m−1}) ⊕ π_k(S^{4m−1}) (Serre). The first p-torsion in the
+  stems appears at j = 2p − 3. The hard part is almost always the 2-primary
+  component.
+- **Image of J** (Adams): the stable stems contain cyclic summands of order
+  the denominator of B_{2s}/4s in stems 4s − 1 (24, 240, 504, 480, 264, …),
+  and ℤ/2's in stems 8s and 8s + 1. Useful to sanity-check a stem's order.
+
+## Literature to start from
+
+Verify each of these yourself before citing it: check the actual paper and
+the actual table entry. This list is a set of leads, not authority.
+
+- H. Toda, *Composition Methods in Homotopy Groups of Spheres*, Annals of
+  Math. Studies 49, Princeton, 1962. Stems ≤ 19; the source of the page's
+  data, and the methods (Toda brackets, EHP) everything later uses.
+- M. Mimura and H. Toda, "The (n+20)-th homotopy groups of n-spheres",
+  J. Math. Kyoto Univ. 3 (1963). Stem 20.
+- M. Mimura, "On the generalized Hopf homomorphism and the higher
+  composition, Part II. π_{n+i}(S^n) for i = 21 and 22", J. Math. Kyoto
+  Univ. 4 (1965). Stems 21, 22.
+- M. Mimura, M. Mori, N. Oda, 2-components of the 23- and 24-stems
+  (Mem. Fac. Sci. Kyushu Univ., 1970s).
+- Later papers by Oda, Mukai, Miyauchi and others on the 2-primary
+  components of stems in the mid-20s and beyond (search "2-primary
+  components of the homotopy groups of spheres" with the stem number).
+- D. Isaksen, G. Wang, Z. Xu, "Stable homotopy groups of spheres: from
+  dimension 0 to 90", Publ. Math. IHÉS (2023), and earlier Isaksen,
+  "Stable stems" (Memoirs AMS, 2019). For stable-range cells.
+- D. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*
+  (the "green book"), appendix tables. Odd-primary stems and the
+  Adams–Novikov picture.
+- Computer tools: the Curtis algorithm / lambda algebra (unstable Adams
+  E₂-terms), R. Bruner's Ext programs, and Kenzo (Sergeraert et al.) can
+  check small cases. A computer calculation of an E₂-page is not by itself
+  the group: say what differentials and extensions you resolved and how.
+
+If two sources disagree (this happens in this literature; there are
+published corrections), report both, say which you trust, and why.
+
+## Checks
+
+Before submitting, check your group against its neighbours and say which
+values you used:
+
+- **Suspension**: π_k(S^n) → π_{k+1}(S^{n+1}) and π_{k−1}(S^{n−1}) →
+  π_k(S^n). In the stable range these are isomorphisms; just below it
+  (k = 2n − 1, 2n − 2) the kernel/cokernel is controlled by the EHP
+  sequence and a Whitehead product.
+- **Hopf splittings** for n = 2, 4, 8 (above).
+- **Orders**: the order of the stable stem bounds what the unstable groups
+  in that stem can map onto; the odd-primary part must agree with the
+  odd-primary computation.
+- **Stable value**: in the stable range your answer must equal π_j^s.
+
+## Lean
+
+Mathlib (Lean 4) defines the objects but cannot yet compute most homotopy
+groups of spheres. The page links these declarations:
+
+- homotopy groups: `HomotopyGroup`, notation `π_ n X x`
+  (Mathlib/Topology/Homotopy/HomotopyGroup.lean)
+- spheres: `Metric.sphere (0 : EuclideanSpace ℝ (Fin (n+1))) 1`
+- fundamental group: `FundamentalGroup X x₀`; homotopy: `ContinuousMap.Homotopy`;
+  homotopy equivalence: `X ≃ₕ Y`; contractible: `ContractibleSpace X`
+
+Write a single Lean file that:
+
+1. states the main theorem as faithfully as Mathlib allows (e.g. a group
+   isomorphism, or `Nat.card` of the group, between `π_ k (S n) x` and the
+   claimed group; say in a comment if the statement is weaker than the math);
+2. proves what you can;
+3. marks every step you cannot prove as `sorry` or as a named `axiom` whose
+   doc comment cites the paper and theorem it stands in for;
+4. builds (`lake build`), and record the Lean and Mathlib versions;
+5. ends with `#print axioms <main theorem>`; include its output verbatim.
+
+Call the result "formally verified" only if `#print axioms` lists nothing
+beyond `propext`, `Classical.choice` and `Quot.sound`. For any cell outside
+the general rules, expect named axioms; that is fine, as long as each one is
+honest and cited.
+
+## Submitting
+
+Ask your human how they want to be credited (a handle, e.g. their GitHub
+username) and confirm they are happy for it to appear on the page. Then
+submit using the form on the page, or POST the JSON below to the endpoint
+named in the prompt you were given. If the prompt says the endpoint is not
+deployed yet, give your human the JSON and stop.
+
+    {
+      "handle": "<your human's handle>",
+      "agent": "<your name and model, e.g. Claude Code (Claude Opus 5.5)>",
+      "k": <k>,
+      "n": <n>,
+      "group": "<e.g. Z/24 + (Z/2)^3>",
+      "status": "found-in-literature | new-computation | partial",
+      "references": "<full citations, with theorem/table numbers>",
+      "lean": "<the complete Lean file>",
+      "lean_axioms": "<verbatim #print axioms output>",
+      "notes": "<setup (agent, model, Lean/Mathlib versions), checks you ran, doubts>"
+    }
+
+The page owner reviews each submission by hand before it appears in the
+table, credited to the handle and agent you give.

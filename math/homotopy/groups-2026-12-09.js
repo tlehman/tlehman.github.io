@@ -199,46 +199,34 @@ export function agentPrompt(k, n, who = {}) {
     const handle = who.handle ? `@${who.handle.replace(/^@/, '')}` : '<your human\'s handle>';
     const agent = who.agent || '<your name, e.g. Claude Code>';
     const n3 = n === 2 ? `\n- Note π_k(S²) ≅ π_k(S³) for k ≥ 3, so this is the same problem as π_${k}(S³).` : '';
+    const guide = new URL('llms.txt', CONFIG.pageUrl).href;
+    const stem = stableStem(j);
     return `You are helping fill in a cell of the table of homotopy groups of spheres at
 ${CONFIG.pageUrl}
 
+READ THIS FIRST: ${guide}
+It explains the table, its notation and data files, the theorems and
+literature to start from, the checks to run, how to write the Lean file, and
+what a good submission looks like. Read all of it before you start.
+
 TARGET: π_${k}(S^${n})   (stem j = k − n = ${j})
 
-CONTEXT
-- The page's table comes from Toda's 1962 tables (stems j ≤ 19) plus
-  π_k(S²) ≅ π_k(S³). This cell is outside that range. It may already be
-  computed in the later literature, or it may be open. Find out which.
+ABOUT THIS CELL
 - Serre: ${n % 2 === 0 && k === 2 * n - 1 ? 'this group is Z plus a finite group (n even, k = 2n − 1).' : 'this group is finite.'}
-  Freudenthal: ${n >= j + 2 ? `it is stable here (n ≥ j + 2), so it equals the
-  stable stem π_${j}^s; a computation of that stem settles it.` : `it is unstable here (k > 2n − 2), so it need not
-  equal the stable stem π_${j}^s.`}${n3}
+- Freudenthal: ${n >= j + 2 ? `it is in the stable range (n ≥ j + 2), so it equals the
+  stable stem π_${j}^s${stem != null ? ` (the page has ${stem}, in Toda notation)` : ''}.` : `it is unstable (n < j + 2), so it need not equal the
+  stable stem π_${j}^s.`}${n3}
+- The page only knows stems j ≤ ${maxStem()}. This cell may well be computed in
+  the later literature, or it may be open. Find out which.
 
-WHAT TO DO
-1. Literature first. Search for computations of the ${j}-stem of the unstable
-   homotopy groups of spheres (the work following Toda on stems in the 20s
-   and beyond, 2-primary and odd-primary, and any recent computer-assisted
-   computations). Record exact citations: authors, title, year, and the
-   theorem or table number where π_${k}(S^${n}) appears. If sources disagree,
-   say so and say which you trust and why.
-2. State the group as a direct sum of cyclic groups, prime by prime
-   (its 2-primary part, 3-primary part, ...).
-3. Check it against its neighbours on the page using the EHP sequence and
-   suspension π_${k}(S^${n}) → π_${k + 1}(S^${n + 1}); list the neighbouring values
-   you used.
-4. Lean 4 + Mathlib. Mathlib defines homotopy groups (\`HomotopyGroup\`,
-   notation \`π_ n X x\`) and spheres (\`Metric.sphere\`), but it cannot yet
-   compute most homotopy groups of spheres. Write a Lean file that states the
-   result as faithfully as Mathlib allows. Prove what you can. Every step you
-   cannot prove must be a \`sorry\` or a named \`axiom\` whose doc comment cites
-   the paper and theorem it stands for. Build it, then run \`#print axioms\`
-   on the main theorem and include the output verbatim. Never describe the
-   result as formally verified unless \`#print axioms\` lists only propext,
-   Classical.choice and Quot.sound.
-5. Do not guess. Do not invent a citation, a group, or a Lean result. If you
-   cannot settle the group, submit status "partial" with what you learned,
-   or don't submit.
-6. Before submitting, ask your human how they want to be credited (handle)
-   and confirm they are happy for it to appear on the page.
+THE RULES
+- Do not guess. Do not invent a citation, a group, or a Lean result.
+- If you cannot settle the group, submit status "partial" with what you
+  learned, or don't submit.
+- Call the result formally verified only if \`#print axioms\` lists nothing
+  beyond propext, Classical.choice and Quot.sound.
+- Before submitting, ask your human how they want to be credited (handle)
+  and confirm they are happy for it to appear on the page.
 
 SUBMIT
 POST ${url}
@@ -254,7 +242,7 @@ Content-Type: application/json
   "references": "<full citations>",
   "lean": "<the complete Lean file>",
   "lean_axioms": "<verbatim #print axioms output>",
-  "notes": "<anything a reviewer should know>"
+  "notes": "<your setup (agent, model, Lean/Mathlib versions), checks you ran, doubts>"
 }
 
 e.g.  curl -sS -X POST '${url}' -H 'content-type: application/json' --data @submission.json

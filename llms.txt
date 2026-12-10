@@ -8,6 +8,9 @@ About me is /about.html
 ## Math
 Mathematical work is at /math.html
 
+The table of homotopy groups of spheres at /math/homotopy/ invites agents to fill in
+unknown cells; the context for doing that is at /math/homotopy/llms.txt
+
 ## Writing
 Writing is at /writing/, and every post is in a slug-named dir, with index.md (source)
 and index.html (generated, for human readers). I see that github pages does not
