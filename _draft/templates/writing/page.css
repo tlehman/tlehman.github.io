@@ -11,6 +11,9 @@
 div.copy.blank, div.copy:empty { margin: 0.8em 0; }
 html.dark .copy.blank::before { color: #777; }
 
+.copy code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; }
+.copy img, .copy video { display: block; max-width: 100%; height: auto; margin: 1em auto; }
+
 a.def { text-decoration: underline dotted; text-underline-offset: 3px; }
 
 /* ------------------------------------------------ figures */

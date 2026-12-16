@@ -8,7 +8,17 @@ Serves the repo as static files on 127.0.0.1 and accepts
 
     POST /__draft/save   {"path": "/math/homotopy/", "blocks": {"intro": "<p>…</p>"}}
 
-which rewrites the matching regions of <path>/index.html:
+which rewrites the matching regions of <path>/index.html, and
+
+    POST /__draft/media?path=/writing/foo/   (body: the file's bytes)
+
+which writes a pasted or dropped image or video next to the page as
+paste-<hash>.<ext> and returns {"src": "./paste-<hash>.<ext>", "kind":
+"image"|"video"}. PNG, JPEG, GIF, WebP (up to 20 MB) and MP4, WebM (up to
+95 MB, under GitHub's 100 MB file limit), checked by their magic bytes; no
+SVG, which can carry script.
+
+Saved copy blocks are rewritten in place:
 
     <!--copy:intro--><div class="copy" data-copy="intro" …>HERE</div><!--/copy:intro-->
 
@@ -21,12 +31,14 @@ written. The first save to a page in a session leaves a backup at
 index.html~ (gitignored by *~).
 """
 
+import hashlib
 import html as html_lib
 import http.server
 import json
 import os
 import re
 import sys
+import urllib.parse
 import webbrowser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -34,6 +46,28 @@ EDITABLE = ("math", "writing")
 ID_RE = re.compile(r"^[a-z0-9-]+$")
 FORBIDDEN = re.compile(r"<\s*(script|style|iframe|object|embed)|\son\w+\s*=|javascript:", re.I)
 backed_up = set()
+MAX_IMAGE = 20_000_000
+MAX_VIDEO = 95_000_000  # GitHub refuses files over 100 MB
+IMAGE_TYPES = (  # magic bytes -> extension
+    (b"\x89PNG\r\n\x1a\n", "png"),
+    (b"\xff\xd8\xff", "jpg"),
+    (b"GIF87a", "gif"),
+    (b"GIF89a", "gif"),
+)
+
+
+def media_type(data):
+    """(kind, extension) from the file's first bytes, or (None, None)."""
+    for magic, ext in IMAGE_TYPES:
+        if data.startswith(magic):
+            return "image", ext
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "image", "webp"
+    if data[4:8] == b"ftyp" and data[8:12] != b"qt  ":  # ISO MP4, not QuickTime .mov
+        return "video", "mp4"
+    if data.startswith(b"\x1a\x45\xdf\xa3") and b"webm" in data[:64]:
+        return "video", "webm"
+    return None, None
 
 
 def region(block_id):
@@ -86,15 +120,18 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_POST(self):
-        if self.path != "/__draft/save":
+        route = urllib.parse.urlsplit(self.path)
+        if route.path not in ("/__draft/save", "/__draft/media"):
             return self.reply(404, {"error": "not found"})
-        # only pages served by this server may save: no DNS rebinding, no
+        # only pages served by this server may write: no DNS rebinding, no
         # cross-site posts from other tabs
         port = self.server.server_address[1]
         ok = {f"127.0.0.1:{port}", f"localhost:{port}"}
         origin = self.headers.get("Origin", "")
         if self.headers.get("Host", "") not in ok or (origin and origin.split("://", 1)[-1] not in ok):
             return self.reply(403, {"error": "forbidden"})
+        if route.path == "/__draft/media":
+            return self.save_media(urllib.parse.parse_qs(route.query).get("path", [""])[0])
         try:
             n = int(self.headers.get("Content-Length", "0"))
             if n > 2_000_000:
@@ -138,6 +175,34 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         os.replace(tmp, page)
         sys.stderr.write(f"saved {os.path.relpath(page, ROOT)}: {', '.join(saved) or '-'}\n")
         self.reply(200, {"saved": saved, "missing": missing})
+
+    def save_media(self, url_path):
+        page = page_file(url_path)
+        if not page:
+            return self.reply(400, {"error": "not an editable page"})
+        try:
+            n = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            n = 0
+        if n <= 0:
+            return self.reply(400, {"error": "empty upload"})
+        if n > MAX_VIDEO:
+            return self.reply(413, {"error": f"files must be under {MAX_VIDEO // 1_000_000} MB"})
+        data = self.rfile.read(n)
+        kind, ext = media_type(data)
+        if not kind:
+            return self.reply(400, {"error": "not a PNG, JPEG, GIF, WebP, MP4 or WebM file (QuickTime .mov: export as MP4)"})
+        if kind == "image" and n > MAX_IMAGE:
+            return self.reply(413, {"error": f"images must be under {MAX_IMAGE // 1_000_000} MB"})
+        name = f"paste-{hashlib.sha256(data).hexdigest()[:12]}.{ext}"
+        dest = os.path.join(os.path.dirname(page), name)
+        if not os.path.exists(dest):  # same bytes, same name: pasting twice writes once
+            tmp = dest + ".tmp"
+            with open(tmp, "wb") as f:
+                f.write(data)
+            os.replace(tmp, dest)
+            sys.stderr.write(f"{kind} {os.path.relpath(dest, ROOT)} ({n} bytes)\n")
+        self.reply(200, {"src": f"./{name}", "kind": kind})
 
     def log_message(self, fmt, *args):
         pass

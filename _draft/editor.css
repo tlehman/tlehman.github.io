@@ -62,7 +62,9 @@ body.editing main { padding-bottom: 8em; }
 html.dark .edit-bar { background: #2a2a2a; border-color: #555; }
 html.dark .edit-bar button, html.dark .edit-bar select { background: #333; color: #ddd; border-color: #555; }
 html.dark .edit-preview { background: #2a2818; border-color: #5a5230; }
-.edit-bar .linkbox { display: inline-flex; gap: 4px; }
-.edit-bar .linkbox[hidden] { display: none; }
-.edit-bar .linkbox input { font: inherit; width: 22em; padding: 3px 6px; border: 1px solid #2471a3; border-radius: 4px; }
-html.dark .edit-bar .linkbox input { background: #1e1e1e; color: #e0e0e0; }
+.edit-bar .linkbox, .edit-bar .altbox { display: inline-flex; gap: 4px; }
+.edit-bar .linkbox[hidden], .edit-bar .altbox[hidden] { display: none; }
+body.editing .copy img { cursor: pointer; }
+body.editing .copy img[alt=""] { outline: 2px dashed #d98c1f; }
+.edit-bar .linkbox input, .edit-bar .altbox input { font: inherit; width: 22em; padding: 3px 6px; border: 1px solid #2471a3; border-radius: 4px; }
+html.dark .edit-bar .linkbox input, html.dark .edit-bar .altbox input { background: #1e1e1e; color: #e0e0e0; }

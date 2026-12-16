@@ -25,6 +25,11 @@ main {
 div.copy.blank, div.copy:empty { margin: 0.8em 0; }
 html.dark .copy.blank::before { color: #777; }
 
+.copy code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; }
+.copy blockquote { margin: 1.2em 0; padding: 0 1.5em; border-left: 2px solid #ccc; color: #444; }
+html.dark .copy blockquote { border-color: #555; color: #bbb; }
+.copy img, .copy video { display: block; max-width: 100%; height: auto; margin: 1em auto; }
+
 a.def { text-decoration: underline dotted; text-underline-offset: 3px; }
 
 /* ------------------------------------------------ figures */
